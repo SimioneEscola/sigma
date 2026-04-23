@@ -1,0 +1,3814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGMA — EE Prof. Luiz Simioni Sobrinho</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #0f1117;
+  --ink-2: #1e2333;
+  --ink-3: #2d3348;
+  --surface: #f4f5f8;
+  --surface-2: #eceef3;
+  --white: #ffffff;
+  --blue: #2563eb;
+  --blue-light: #dbeafe;
+  --blue-mid: #93c5fd;
+  --green: #059669;
+  --green-light: #d1fae5;
+  --amber: #d97706;
+  --amber-light: #fef3c7;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+  --purple: #7c3aed;
+  --purple-light: #ede9fe;
+  --teal: #0d9488;
+  --teal-light: #ccfbf1;
+  --orange: #ea580c;
+  --orange-light: #ffedd5;
+  --border: rgba(15,17,23,0.1);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow: 0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── LAYOUT ── */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 100;
+}
+
+.sidebar-brand {
+  padding: 28px 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+.brand-logo span {
+  color: #60a5fa;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 10px;
+}
+
+.nav-section {
+  margin-bottom: 4px;
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.3);
+  padding: 10px 10px 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  transition: all 0.15s ease;
+  position: relative;
+  user-select: none;
+}
+
+.nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.9); }
+
+.nav-item.active {
+  background: rgba(37,99,235,0.25);
+  color: #93c5fd;
+}
+
+.nav-item .icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--red);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 20px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+}
+
+.main {
+  margin-left: 240px;
+  flex: 1;
+  min-height: 100vh;
+}
+
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-date {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  background: var(--surface);
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.page { display: none; padding: 28px; animation: pageIn 0.2s ease; }
+.page.active { display: block; }
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── COMPONENTS ── */
+.page-header { margin-bottom: 24px; }
+.page-header h1 { font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -0.3px; }
+.page-header p { font-size: 13px; color: var(--ink-3); margin-top: 3px; }
+
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.card-body { padding: 20px; }
+
+/* KPI Cards */
+.kpi-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.kpi-card.blue::before { background: var(--blue); }
+.kpi-card.green::before { background: var(--green); }
+.kpi-card.amber::before { background: var(--amber); }
+.kpi-card.red::before { background: var(--red); }
+.kpi-card.purple::before { background: var(--purple); }
+.kpi-card.teal::before { background: var(--teal); }
+
+.kpi-icon {
+  width: 38px; height: 38px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.kpi-card.blue .kpi-icon { background: var(--blue-light); }
+.kpi-card.green .kpi-icon { background: var(--green-light); }
+.kpi-card.amber .kpi-icon { background: var(--amber-light); }
+.kpi-card.red .kpi-icon { background: var(--red-light); }
+.kpi-card.purple .kpi-icon { background: var(--purple-light); }
+.kpi-card.teal .kpi-icon { background: var(--teal-light); }
+
+.kpi-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.kpi-sub {
+  font-size: 11px;
+  color: rgba(15,17,23,0.4);
+  margin-top: 6px;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.badge-blue { background: var(--blue-light); color: var(--blue); }
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-amber { background: var(--amber-light); color: var(--amber); }
+.badge-red { background: var(--red-light); color: var(--red); }
+.badge-purple { background: var(--purple-light); color: var(--purple); }
+.badge-teal { background: var(--teal-light); color: var(--teal); }
+.badge-gray { background: var(--surface-2); color: var(--ink-3); }
+.badge-orange { background: var(--orange-light); color: var(--orange); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font);
+  transition: all 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary { background: var(--blue); color: white; box-shadow: 0 2px 8px rgba(37,99,235,0.3); }
+.btn-primary:hover { background: #1d4ed8; }
+
+.btn-success { background: var(--green); color: white; box-shadow: 0 2px 8px rgba(5,150,105,0.3); }
+.btn-success:hover { background: #047857; }
+
+.btn-danger { background: var(--red); color: white; box-shadow: 0 2px 8px rgba(220,38,38,0.25); }
+.btn-danger:hover { background: #b91c1c; }
+
+.btn-ghost { background: var(--surface); color: var(--ink-3); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--surface-2); }
+
+.btn-sm { padding: 6px 12px; font-size: 12.5px; }
+
+/* Form */
+.form-group { margin-bottom: 16px; }
+.form-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--white);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+
+select.form-control { cursor: pointer; }
+textarea.form-control { resize: vertical; min-height: 80px; }
+
+.form-row { display: grid; gap: 14px; }
+.form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* Alert */
+.alert {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.alert-success { background: var(--green-light); color: #064e3b; }
+.alert-error { background: var(--red-light); color: #7f1d1d; }
+.alert-warning { background: var(--amber-light); color: #78350f; }
+.alert-info { background: var(--blue-light); color: #1e3a8a; }
+
+/* Table */
+.table-wrapper { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  background: var(--surface);
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--border);
+}
+tbody td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--ink); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--surface); }
+
+/* Note */
+.note {
+  background: #f0f9ff;
+  border: 1px solid #bfdbfe;
+  border-left: 3px solid var(--blue);
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #1e3a8a;
+  margin-bottom: 18px;
+}
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(3px);
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 90%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalIn 0.2s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title { font-size: 16px; font-weight: 700; color: var(--ink); }
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--ink-3);
+  padding: 4px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: background 0.15s;
+}
+
+.modal-close:hover { background: var(--surface-2); }
+
+.modal-body { padding: 20px 24px; }
+.modal-footer {
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ── DASHBOARD / CALENDAR ── */
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.cal-month {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cal-nav-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  width: 32px; height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s;
+}
+
+.cal-nav-btn:hover { background: var(--blue-light); color: var(--blue); border-color: var(--blue-mid); }
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day-header {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ink-3);
+  padding: 6px 0;
+}
+
+.cal-day {
+  min-height: 76px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: var(--surface);
+  position: relative;
+}
+
+.cal-day:hover { border-color: var(--blue-mid); background: var(--blue-light); }
+
+.cal-day.other-month { opacity: 0.35; }
+
+.cal-day.today { background: var(--blue-light); border-color: var(--blue); }
+
+.cal-day.today .cal-day-num { color: var(--blue); font-weight: 700; }
+
+.cal-day.has-booking { background: white; border-color: var(--border); }
+
+.cal-day-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  margin-bottom: 3px;
+  line-height: 1;
+}
+
+.cal-event {
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 3px;
+  padding: 2px 5px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.cal-event.sala-leitura { background: var(--purple-light); color: var(--purple); }
+.cal-event.sala-acessa { background: var(--blue-light); color: var(--blue); }
+.cal-event.sala-maker { background: var(--orange-light); color: var(--orange); }
+.cal-event.sala-video { background: var(--teal-light); color: var(--teal); }
+.cal-event.sala-ppm { background: #fce7f3; color: #be185d; }
+.cal-event.equipamento { background: var(--green-light); color: var(--green); }
+
+/* Day view */
+.day-view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.time-slots { display: flex; flex-direction: column; gap: 6px; }
+
+.time-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: white;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.time-slot:hover { border-color: var(--blue); background: var(--blue-light); }
+
+.time-slot.booked {
+  background: var(--surface);
+  cursor: default;
+  border-color: transparent;
+}
+
+.time-slot.booked:hover { border-color: transparent; background: var(--surface); }
+
+.slot-time {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  min-width: 100px;
+}
+
+.slot-content { flex: 1; }
+.slot-name { font-size: 13px; font-weight: 600; }
+.slot-detail { font-size: 11.5px; color: var(--ink-3); }
+.slot-status { flex-shrink: 0; }
+
+/* Room Cards */
+.room-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.room-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+
+.room-card-header {
+  padding: 20px;
+  position: relative;
+}
+
+.room-card.leitura .room-card-header { background: linear-gradient(135deg, #7c3aed15, #7c3aed05); border-bottom: 2px solid var(--purple); }
+.room-card.acessa .room-card-header { background: linear-gradient(135deg, #2563eb15, #2563eb05); border-bottom: 2px solid var(--blue); }
+.room-card.maker .room-card-header { background: linear-gradient(135deg, #ea580c15, #ea580c05); border-bottom: 2px solid var(--orange); }
+.room-card.video .room-card-header { background: linear-gradient(135deg, #0d948815, #0d948805); border-bottom: 2px solid var(--teal); }
+.room-card.ppm .room-card-header { background: linear-gradient(135deg, #be185d15, #be185d05); border-bottom: 2px solid #be185d; }
+
+.room-icon { font-size: 28px; margin-bottom: 8px; }
+.room-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+.room-desc { font-size: 12px; color: var(--ink-3); margin-top: 2px; line-height: 1.4; }
+
+.room-card-body { padding: 14px 20px 18px; }
+
+.room-feature {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-bottom: 5px;
+}
+
+.room-feature::before { content: '•'; font-weight: 700; }
+
+.room-availability {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Equipment slots */
+.equip-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+
+.equip-row:last-child { border-bottom: none; }
+
+.equip-icon {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.equip-info { flex: 1; }
+.equip-name { font-size: 13px; font-weight: 600; }
+.equip-count { font-size: 11.5px; color: var(--ink-3); }
+
+.equip-bar {
+  width: 80px;
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.equip-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* Intervention Cards */
+.intervention-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-left: 4px solid;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.intervention-card.urgent { border-left-color: var(--red); background: #fff5f5; }
+.intervention-card.normal { border-left-color: var(--amber); }
+.intervention-card.info { border-left-color: var(--blue); }
+
+.intervention-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.intervention-logic { font-size: 12.5px; color: var(--ink-3); font-style: italic; margin-bottom: 10px; line-height: 1.5; }
+.intervention-action {
+  background: var(--surface);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  border-left: 2px solid var(--blue);
+  color: var(--ink-3);
+}
+
+/* Progress bars */
+.progress {
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* Heat map */
+.heatmap-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.heatmap-label { font-size: 11.5px; font-family: var(--mono); min-width: 180px; color: var(--ink-3); }
+
+.heatmap-bar {
+  flex: 1;
+  height: 22px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  transition: width 0.4s ease;
+}
+
+/* Availability Pills */
+.avail-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.avail-free { background: var(--green-light); color: var(--green); border-color: #a7f3d0; }
+.avail-busy { background: var(--red-light); color: var(--red); border-color: #fca5a5; }
+.avail-partial { background: var(--amber-light); color: var(--amber); border-color: #fcd34d; }
+
+/* Scroll styles */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sidebar { width: 60px; }
+  .sidebar .brand-sub, .sidebar .nav-item span, .sidebar .nav-label, .sidebar-footer { display: none; }
+  .sidebar .brand-logo { font-size: 14px; }
+  .sidebar-brand { padding: 16px 10px; }
+  .nav-item { padding: 10px; justify-content: center; }
+  .nav-item .icon { width: 22px; }
+  .main { margin-left: 60px; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .form-row.cols-3, .form-row.cols-2 { grid-template-columns: 1fr; }
+}
+
+/* Tag for sections */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px 0 14px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+/* Tabs inside page */
+.inner-tabs { display: flex; gap: 4px; margin-bottom: 20px; padding: 4px; background: var(--surface); border-radius: 9px; border: 1px solid var(--border); }
+
+.inner-tab {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: none;
+  background: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.inner-tab.active { background: var(--white); color: var(--blue); box-shadow: var(--shadow-sm); }
+
+.inner-tab-content { display: none; }
+.inner-tab-content.active { display: block; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ink-3);
+}
+
+.empty-state-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+.empty-state-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.empty-state-sub { font-size: 12.5px; }
+
+/* Cancel btn */
+.btn-cancel-agenda {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--red);
+  font-size: 12px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-family: var(--font);
+  font-weight: 600;
+}
+
+.btn-cancel-agenda:hover { background: var(--red-light); }
+
+/* Quick booking highlight in calendar */
+.cal-add-btn {
+  position: absolute;
+  bottom: 4px; right: 4px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  border: none;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.cal-day:hover .cal-add-btn { opacity: 1; }
+
+/* Multi-slot scheduling */
+.slot-picker {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.slot-picker-header {
+  background: var(--surface);
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slot-picker-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  background: white;
+}
+
+.slot-picker-row:last-child { border-bottom: none; }
+
+.slot-check {
+  width: 16px; height: 16px;
+  accent-color: var(--blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.slot-picker-label {
+  flex: 1;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.slot-picker-label.occupied {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+
+.slot-status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.slot-status-dot.free { background: var(--green); }
+.slot-status-dot.occupied { background: var(--red); }
+
+/* Recurrence panel */
+.recurrence-panel {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.recurrence-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+}
+
+.recurrence-options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rec-btn {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.15s;
+}
+
+.rec-btn:hover { border-color: var(--blue); color: var(--blue); }
+.rec-btn.active { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+
+/* Resumo de slots selecionados */
+.slots-summary {
+  background: var(--blue-light);
+  border: 1.5px solid var(--blue-mid);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  color: #1e3a8a;
+}
+
+.slots-summary strong { font-size: 16px; font-weight: 700; }
+
+/* Badge PPM */
+.badge-pink { background: #fce7f3; color: #be185d; }
+
+/* ── LOGIN SCREEN ── */
+#login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(135deg, #0f1117 0%, #1e2333 50%, #0f1117 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+}
+
+.login-box {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 40px 44px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+  animation: loginIn 0.35s ease;
+}
+
+@keyframes loginIn {
+  from { opacity:0; transform: translateY(20px) scale(0.97); }
+  to { opacity:1; transform: translateY(0) scale(1); }
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-brand-logo {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -1px;
+}
+
+.login-brand-logo span { color: var(--blue); }
+
+.login-brand-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 4px;
+}
+
+.login-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.login-error {
+  background: var(--red-light);
+  color: #7f1d1d;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  display: none;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  margin-top: 6px;
+  box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+  transition: all 0.15s;
+}
+.login-btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+.login-footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-top: 20px;
+}
+
+/* ── ADMIN BADGES ── */
+.audit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  margin-left: 6px;
+}
+
+.audit-badge.edited {
+  background: #ede9fe;
+  color: #5b21b6;
+  border-color: #c4b5fd;
+}
+
+/* ── TOPBAR USER CHIP ── */
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 12px 5px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.user-avatar {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.user-avatar.admin { background: var(--amber); }
+.user-avatar.professor { background: var(--blue); }
+
+/* ── ADMIN EDIT MODAL ── */
+.form-readonly {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+/* ── PROFESSOR LOCKED FIELD ── */
+.prof-locked {
+  background: var(--blue-light);
+  border-color: var(--blue-mid);
+  color: var(--blue);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+</style>
+</head>
+<body>
+<!-- ══════════════ LOGIN SCREEN ══════════════ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-brand">
+      <div class="login-brand-logo">SIG<span>MA</span></div>
+      <div class="login-brand-sub">EE Prof. Luiz Simioni Sobrinho · Gestão de Espaços</div>
+    </div>
+    <div class="login-title">Entrar no sistema</div>
+    <div class="login-error" id="login-error">❌ Senha incorreta. Tente novamente.</div>
+    <div class="form-group">
+      <label class="form-label">Selecione seu nome</label>
+      <select id="login-nome" class="form-control" onchange="onLoginNomeChange()">
+        <option value="">— Selecione —</option>
+        <optgroup label="👑 Gestão / Administração">
+          <option value="Gisele">Gisele (CGPG)</option>
+          <option value="Guilherme">Guilherme (Vice-diretor)</option>
+          <option value="Raffael">Raffael (Diretor)</option>
+          <option value="Ricardo">Ricardo (Vice-diretor)</option>
+          <option value="Silvana">Silvana (CGPG)</option>
+        </optgroup>
+        <optgroup label="👨‍🏫 Professores">
+          <option value="Alexsandro De Oliveira Andrade">Alexsandro De Oliveira Andrade</option>
+          <option value="Amanda Imamura Russo">Amanda Imamura Russo</option>
+          <option value="Ana Paula Dos Santos">Ana Paula Dos Santos</option>
+          <option value="Andreia Brandao Braga">Andreia Brandao Braga</option>
+          <option value="Angelo Jose Costa">Angelo Jose Costa</option>
+          <option value="Carlos Pereira De Souza">Carlos Pereira De Souza</option>
+          <option value="Claudinei Silva Da Conceicao Bispo">Claudinei Silva Da Conceicao Bispo</option>
+          <option value="Cleusa Da Silva Salomao">Cleusa Da Silva Salomao</option>
+          <option value="Edson Gomes">Edson Gomes</option>
+          <option value="Eduardo Pereira Da Cruz">Eduardo Pereira Da Cruz</option>
+          <option value="Efigenia Do Rosario Araujo">Efigenia Do Rosario Araujo</option>
+          <option value="Elaine Francisca Rodrigues">Elaine Francisca Rodrigues</option>
+          <option value="Eliana Macedo Da Mota Castro">Eliana Macedo Da Mota Castro</option>
+          <option value="Gabriel Borlinck Figueiredo">Gabriel Borlinck Figueiredo</option>
+          <option value="Gilson Santos Silva">Gilson Santos Silva</option>
+          <option value="Helio Da Silva">Helio Da Silva</option>
+          <option value="Jessica Amaral Dos Santos">Jessica Amaral Dos Santos</option>
+          <option value="Livia Cristiane Alves Pereira">Livia Cristiane Alves Pereira</option>
+          <option value="Luci Mary Venancio De Andrade Ligasacchi">Luci Mary Venancio De Andrade Ligasacchi</option>
+          <option value="Marcia Dos Reis Gaspar">Marcia Dos Reis Gaspar</option>
+          <option value="Patricia Correa Braga Monteiro">Patricia Correa Braga Monteiro</option>
+          <option value="Paulo Domingos Da Silva Pereira">Paulo Domingos Da Silva Pereira</option>
+          <option value="Ricardo Costa Dobrowisch">Ricardo Costa Dobrowisch</option>
+          <option value="Rita De Cassia Franca">Rita De Cassia Franca</option>
+          <option value="Rodrigo Alves Da Silva">Rodrigo Alves Da Silva</option>
+          <option value="Rosangela Piccolomo">Rosangela Piccolomo</option>
+          <option value="Santana Alves De Macedo">Santana Alves De Macedo</option>
+          <option value="Serginei Rigo De Urzedo">Serginei Rigo De Urzedo</option>
+          <option value="Silvia Cirlene Pultrini">Silvia Cirlene Pultrini</option>
+          <option value="Sueli Maria Dos Santos Anjos">Sueli Maria Dos Santos Anjos</option>
+          <option value="Tadeu Silvestre Da Silva">Tadeu Silvestre Da Silva</option>
+          <option value="Valderlane Lucia Da Silva">Valderlane Lucia Da Silva</option>
+          <option value="Vanderleia Ricardo Da Silva">Vanderleia Ricardo Da Silva</option>
+          <option value="Veronica Carvalho Galan">Veronica Carvalho Galan</option>
+          <option value="Wallace Viana Evangelista">Wallace Viana Evangelista</option>
+          <option value="Willians Alves">Willians Alves</option>
+          <option value="Ysmaylla Karamy De Moura Barbosa">Ysmaylla Karamy De Moura Barbosa</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Senha</label>
+      <input type="password" id="login-senha" class="form-control" placeholder="Digite sua senha"
+        onkeydown="if(event.key==='Enter') fazerLogin()">
+    </div>
+    <button class="login-btn" onclick="fazerLogin()">Entrar →</button>
+    <div class="login-footer">SIGMA v3.0 · EE Prof. Luiz Simioni Sobrinho · 2025</div>
+  </div>
+</div>
+
+<!-- ══════════════ MODAL EDITAR AGENDAMENTO (ADMIN) ══════════════ -->
+<div class="modal-overlay" id="modal-editar-ag">
+  <div class="modal" style="max-width:600px;">
+    <div class="modal-header">
+      <div class="modal-title">✏️ Editar Agendamento</div>
+      <button class="modal-close" onclick="fecharModal('modal-editar-ag')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="edit-ag-alert"></div>
+      <input type="hidden" id="edit-ag-id">
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label class="form-label">Professor</label>
+          <select id="edit-ag-prof" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Turma</label>
+          <select id="edit-ag-turma" class="form-control"></select>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label class="form-label">Data</label>
+          <input type="date" id="edit-ag-data" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Horário</label>
+          <select id="edit-ag-horario" class="form-control"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Recurso</label>
+        <input type="text" id="edit-ag-recurso" class="form-control form-readonly" readonly>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ação Pedagógica</label>
+        <select id="edit-ag-acao" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Objetivo Pedagógico</label>
+        <textarea id="edit-ag-objetivo" class="form-control"></textarea>
+      </div>
+      <div class="note" style="margin:0;">
+        🔒 <strong>Auditoria:</strong> Esta edição será registrada com seu nome e data/hora.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-editar-ag')">Cancelar</button>
+      <button class="btn btn-primary" onclick="salvarEdicaoAgendamento()">💾 Salvar Alterações</button>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">SIG<span>MA</span></div>
+      <div class="brand-sub">EE Prof. Luiz Simioni<br>Gestão de Espaços</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-label">Painel</div>
+        <div class="nav-item active" data-page="dashboard" onclick="navegarPara('dashboard', this)">
+          <span class="icon">📊</span><span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-page="calendario" onclick="navegarPara('calendario', this)">
+          <span class="icon">📅</span><span>Calendário</span>
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Gestão</div>
+        <div class="nav-item" data-page="agendamento" onclick="navegarPara('agendamento', this)">
+          <span class="icon">➕</span><span>Novo Agendamento</span>
+        </div>
+        <div class="nav-item" data-page="salas" onclick="navegarPara('salas', this)">
+          <span class="icon">🏫</span><span>Salas & Espaços</span>
+        </div>
+        <div class="nav-item" data-page="equipamentos" onclick="navegarPara('equipamentos', this)">
+          <span class="icon">💻</span><span>Equipamentos</span>
+        </div>
+        <div class="nav-item" data-page="controle" onclick="navegarPara('controle', this)">
+          <span class="icon">📦</span><span>Retirada/Devolução</span>
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Análise</div>
+        <div class="nav-item" id="nav-indicadores" data-page="indicadores" onclick="navegarPara('indicadores', this)">
+          <span class="icon">📈</span><span>Indicadores</span>
+        </div>
+        <div class="nav-item" id="nav-intervencao" data-page="intervencao" onclick="navegarPara('intervencao', this)">
+          <span class="icon">🎯</span><span>Intervenções</span>
+          <span class="nav-badge" id="badge-intervencao" style="display:none">0</span>
+        </div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div id="status-conexao" style="font-size:11px;margin-bottom:6px;font-weight:600;">⏳ Conectando…</div>
+      SIGMA v3.0 · 2025
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="topbar-date"></div>
+        <button class="btn btn-primary btn-sm" onclick="navegarPara('agendamento')">
+          ＋ Agendar
+        </button>
+        <div class="user-chip" onclick="confirmarLogout()" title="Clique para sair">
+          <div class="user-avatar" id="topbar-avatar">?</div>
+          <span id="topbar-username">—</span>
+          <span style="font-size:11px;color:var(--ink-3);">· Sair</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-header">
+        <h1>Visão Geral</h1>
+        <p>Resumo de hoje e próximos agendamentos</p>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid grid-4" id="kpis-dashboard"></div>
+
+      <div class="grid grid-2" style="margin-top: 16px;">
+
+        <!-- Próximos agendamentos -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">⏰ Próximos Agendamentos (7 dias)</span>
+            <button class="btn btn-ghost btn-sm" onclick="navegarPara('agendamento')">+ Novo</button>
+          </div>
+          <div class="card-body" id="dash-proximos" style="padding: 0;"></div>
+        </div>
+
+        <!-- Status das Salas -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🏫 Status das Salas Hoje</span>
+          </div>
+          <div class="card-body" id="dash-salas" style="padding: 12px 16px;"></div>
+        </div>
+      </div>
+
+      <!-- Equipamentos disponíveis -->
+      <div class="card" style="margin-top: 16px;">
+        <div class="card-header">
+          <span class="card-title">💻 Equipamentos — Disponibilidade Atual</span>
+        </div>
+        <div class="card-body" id="dash-equip"></div>
+      </div>
+    </div>
+
+    <!-- PAGE: CALENDÁRIO -->
+    <div id="page-calendario" class="page">
+      <div class="page-header">
+        <h1>Calendário de Agendamentos</h1>
+        <p>Clique em um dia para ver os detalhes ou criar novo agendamento</p>
+      </div>
+
+      <div class="grid grid-2" style="align-items: start;">
+        <!-- Calendar -->
+        <div class="card">
+          <div class="card-body">
+            <div class="calendar-nav">
+              <button class="cal-nav-btn" onclick="mudarMes(-1)">‹</button>
+              <div class="cal-month" id="cal-month-label"></div>
+              <button class="cal-nav-btn" onclick="mudarMes(1)">›</button>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+            <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)"><span style="width:10px;height:10px;border-radius:2px;background:var(--purple);display:inline-block;"></span>Leitura</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)"><span style="width:10px;height:10px;border-radius:2px;background:var(--blue);display:inline-block;"></span>Acessa</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)"><span style="width:10px;height:10px;border-radius:2px;background:var(--orange);display:inline-block;"></span>Maker</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)"><span style="width:10px;height:10px;border-radius:2px;background:var(--teal);display:inline-block;"></span>Vídeo</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)"><span style="width:10px;height:10px;border-radius:2px;background:#be185d;display:inline-block;"></span>PPM</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)"><span style="width:10px;height:10px;border-radius:2px;background:var(--green);display:inline-block;"></span>Equip.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day detail -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title" id="day-detail-title">Selecione um dia</span>
+            <button class="btn btn-primary btn-sm" id="btn-agendar-dia" onclick="agendarDia()" style="display:none">+ Agendar</button>
+          </div>
+          <div class="card-body" id="day-detail-body">
+            <div class="empty-state">
+              <div class="empty-state-icon">📅</div>
+              <div class="empty-state-title">Nenhum dia selecionado</div>
+              <div class="empty-state-sub">Clique em um dia no calendário para ver os agendamentos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: AGENDAMENTO -->
+    <div id="page-agendamento" class="page">
+      <div class="page-header">
+        <h1>Novo Agendamento</h1>
+        <p>Agende salas ou equipamentos — selecione múltiplos horários e datas de uma só vez</p>
+      </div>
+
+      <div class="grid grid-2" style="align-items: start;">
+        <!-- Form -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Dados do Agendamento</span>
+          </div>
+          <div class="card-body">
+            <div id="alert-agendamento"></div>
+
+            <div class="form-row cols-2">
+              <div class="form-group">
+                <label class="form-label">Professor *</label>
+                <!-- Admin mode: select any professor -->
+                <select id="ag-prof" class="form-control" onchange="verificarDisponibilidadeForm()">
+                  <option value="">Selecione</option>
+                </select>
+                <!-- Teacher mode: locked to their own name -->
+                <div id="ag-prof-locked" style="display:none;padding:9px 12px;background:var(--blue-light);border:1.5px solid var(--blue-mid);border-radius:8px;font-size:13.5px;font-weight:600;color:var(--blue);"></div>
+                <div id="ag-admin-hint" style="display:none;font-size:11px;color:var(--ink-3);margin-top:4px;">👑 Como administrador, você pode agendar para qualquer professor</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Turma *</label>
+                <select id="ag-turma" class="form-control">
+                  <option value="">Selecione</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tipo de Recurso *</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" id="tipo-recurso-btns">
+                <button type="button" class="btn btn-ghost btn-sm tipo-btn active" data-tipo="sala" onclick="selecionarTipoRecurso('sala',this)">🏫 Sala</button>
+                <button type="button" class="btn btn-ghost btn-sm tipo-btn" data-tipo="equipamento" onclick="selecionarTipoRecurso('equipamento',this)">💻 Equipamento</button>
+              </div>
+            </div>
+
+            <div id="recurso-sala">
+              <div class="form-group">
+                <label class="form-label">Sala *</label>
+                <select id="ag-sala" class="form-control" onchange="verificarDisponibilidadeForm()">
+                  <option value="">Selecione a sala</option>
+                  <option value="Sala de Leitura">📚 Sala de Leitura</option>
+                  <option value="Sala Acessa">🖥️ Sala Acessa (Lab. Informática)</option>
+                  <option value="Sala Maker">🛠️ Sala Maker (Podcast/3D/Laser)</option>
+                  <option value="Sala de Vídeo">📽️ Sala de Vídeo (Projetor/TV)</option>
+                  <option value="Sala Prontos Para o Mundo">🌍 Sala Prontos Para o Mundo (19 computadores)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="recurso-equipamento" style="display:none;">
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label class="form-label">Equipamento *</label>
+                  <select id="ag-equip" class="form-control" onchange="verificarDisponibilidadeForm()">
+                    <option value="">Selecione</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Quantidade *</label>
+                  <input type="number" id="ag-qtd" class="form-control" min="1" value="1" oninput="verificarDisponibilidadeForm()">
+                </div>
+              </div>
+            </div>
+
+            <!-- RECORRÊNCIA -->
+            <div class="recurrence-panel">
+              <div class="recurrence-title">🔄 Repetição</div>
+              <div class="recurrence-options">
+                <button class="rec-btn active" data-rec="nenhuma" onclick="selecionarRecorrencia('nenhuma',this)">Sem repetição</button>
+                <button class="rec-btn" data-rec="semanal" onclick="selecionarRecorrencia('semanal',this)">Toda semana</button>
+                <button class="rec-btn" data-rec="quinzenal" onclick="selecionarRecorrencia('quinzenal',this)">Quinzenal</button>
+                <button class="rec-btn" data-rec="mensal" onclick="selecionarRecorrencia('mensal',this)">Todo mês</button>
+              </div>
+              <div id="rec-config" style="display:none;margin-top:12px;">
+                <div class="form-row cols-2" style="gap:10px;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Data início *</label>
+                    <input type="date" id="ag-data-inicio" class="form-control" onchange="gerarDatasRecorrencia()">
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Data fim *</label>
+                    <input type="date" id="ag-data-fim" class="form-control" onchange="gerarDatasRecorrencia()">
+                  </div>
+                </div>
+                <div id="datas-geradas" style="margin-top:10px;font-size:12px;color:var(--ink-3);"></div>
+              </div>
+              <div id="rec-unica" style="margin-top:12px;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Data *</label>
+                  <input type="date" id="ag-data" class="form-control" onchange="verificarDisponibilidadeForm()">
+                </div>
+              </div>
+            </div>
+
+            <!-- SELETOR DE HORÁRIOS (multi-check) -->
+            <div id="slot-picker-container">
+              <div class="slot-picker" id="slot-picker">
+                <div class="slot-picker-header">
+                  <span>Selecione os horários</span>
+                  <div style="display:flex;gap:6px;">
+                    <button class="rec-btn" style="padding:2px 8px;font-size:11px;" onclick="marcarTodosSlots(true)">Todos livres</button>
+                    <button class="rec-btn" style="padding:2px 8px;font-size:11px;" onclick="marcarTodosSlots(false)">Limpar</button>
+                  </div>
+                </div>
+                <div id="slot-picker-rows">
+                  <div style="padding:16px;text-align:center;font-size:12.5px;color:var(--ink-3);">Selecione um recurso e data para ver disponibilidade</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="slots-summary" style="display:none;" class="slots-summary">
+              <strong id="slots-count">0</strong> horários selecionados em <span id="slots-datas">—</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Ação Pedagógica *</label>
+              <select id="ag-acao" class="form-control">
+                <option value="">Selecione a ação</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Objetivo Pedagógico</label>
+              <textarea id="ag-objetivo" class="form-control" placeholder="Qual o objetivo específico? Ex: Reforçar frações com Khan Academy…"></textarea>
+            </div>
+
+            <div class="note">
+              <strong>💡 Dica:</strong> O objetivo pedagógico conecta INTENÇÃO com RESULTADO. Registre sempre para transformar uso em aprendizagem real.
+            </div>
+
+            <button class="btn btn-success" onclick="registrarAgendamento()" style="width:100%;" id="btn-confirmar">
+              ✓ Confirmar Agendamento
+            </button>
+          </div>
+        </div>
+
+        <!-- Painel direito: resumo visual dos horários -->
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <span class="card-title">📋 Resumo dos Horários Selecionados</span>
+            </div>
+            <div class="card-body" id="sugestoes-horarios">
+              <div class="empty-state">
+                <div class="empty-state-icon">🔍</div>
+                <div class="empty-state-title">Selecione recurso e data</div>
+                <div class="empty-state-sub">Os horários disponíveis aparecerão aqui</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agendamentos fixos do professor -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">📌 Agendamentos Recorrentes do Professor</span>
+            </div>
+            <div class="card-body" id="prof-recorrentes">
+              <div class="empty-state">
+                <div class="empty-state-icon">👨‍🏫</div>
+                <div class="empty-state-title">Selecione um professor</div>
+                <div class="empty-state-sub">Veremos os padrões de uso já registrados</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: SALAS -->
+    <div id="page-salas" class="page">
+      <div class="page-header">
+        <h1>Salas & Espaços</h1>
+        <p>Clique em uma sala para agendar ou ver detalhes</p>
+      </div>
+
+      <div class="grid grid-3">
+        <!-- Leitura -->
+        <div class="room-card leitura" onclick="abrirSala('Sala de Leitura')">
+          <div class="room-card-header">
+            <div class="room-icon">📚</div>
+            <div class="room-name">Sala de Leitura</div>
+            <div class="room-desc">Acervo de livros didáticos, ficção e pesquisa. Ambiente tranquilo para leitura e estudo.</div>
+          </div>
+          <div class="room-card-body">
+            <div class="room-feature">Acervo completo de livros</div>
+            <div class="room-feature">Leitura individual e em grupo</div>
+            <div class="room-feature">Capacidade para 1 turma</div>
+            <div class="room-availability">
+              <span class="badge badge-purple" id="status-leitura">Verificando…</span>
+              <button class="btn btn-ghost btn-sm">Agendar →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acessa -->
+        <div class="room-card acessa" onclick="abrirSala('Sala Acessa')">
+          <div class="room-card-header">
+            <div class="room-icon">🖥️</div>
+            <div class="room-name">Sala Acessa</div>
+            <div class="room-desc">Laboratório de informática com computadores para alunos e acesso à internet.</div>
+          </div>
+          <div class="room-card-body">
+            <div class="room-feature">Computadores para alunos</div>
+            <div class="room-feature">Internet banda larga</div>
+            <div class="room-feature">Lousa digital</div>
+            <div class="room-availability">
+              <span class="badge badge-blue" id="status-acessa">Verificando…</span>
+              <button class="btn btn-ghost btn-sm">Agendar →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PPM -->
+        <div class="room-card ppm" onclick="abrirSala('Sala Prontos Para o Mundo')">
+          <div class="room-card-header">
+            <div class="room-icon">🌍</div>
+            <div class="room-name">Prontos Para o Mundo</div>
+            <div class="room-desc">Laboratório com 19 computadores desktop para atividades pedagógicas digitais.</div>
+          </div>
+          <div class="room-card-body">
+            <div class="room-feature">19 computadores desktop</div>
+            <div class="room-feature">Internet banda larga</div>
+            <div class="room-feature">Capacidade para 1 turma</div>
+            <div class="room-availability">
+              <span class="badge badge-pink" id="status-ppm">Verificando…</span>
+              <button class="btn btn-ghost btn-sm">Agendar →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Maker -->
+        <div class="room-card maker" onclick="abrirSala('Sala Maker')">
+          <div class="room-card-header">
+            <div class="room-icon">🛠️</div>
+            <div class="room-name">Sala Maker</div>
+            <div class="room-desc">Espaço de criação com estúdio de podcast, impressora 3D e cortadora a laser.</div>
+          </div>
+          <div class="room-card-body">
+            <div class="room-feature">Estúdio de Podcast</div>
+            <div class="room-feature">Impressora 3D</div>
+            <div class="room-feature">Cortadora a Laser</div>
+            <div class="room-availability">
+              <span class="badge badge-orange" id="status-maker">Verificando…</span>
+              <button class="btn btn-ghost btn-sm">Agendar →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vídeo -->
+        <div class="room-card video" onclick="abrirSala('Sala de Vídeo')">
+          <div class="room-card-header">
+            <div class="room-icon">📽️</div>
+            <div class="room-name">Sala de Vídeo</div>
+            <div class="room-desc">Sala equipada com projetor de alta resolução e TV de grande porte para exibições.</div>
+          </div>
+          <div class="room-card-body">
+            <div class="room-feature">Projetor Full HD</div>
+            <div class="room-feature">TV de grande porte</div>
+            <div class="room-feature">Sistema de som</div>
+            <div class="room-availability">
+              <span class="badge badge-teal" id="status-video">Verificando…</span>
+              <button class="btn btn-ghost btn-sm">Agendar →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: EQUIPAMENTOS -->
+    <div id="page-equipamentos" class="page">
+      <div class="page-header">
+        <h1>Equipamentos Móveis</h1>
+        <p>Status de disponibilidade em tempo real</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">💻 Estoque & Disponibilidade</span>
+          </div>
+          <div class="card-body" id="equip-lista"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📊 Uso por Equipamento (histórico)</span>
+          </div>
+          <div class="card-body" id="equip-historico"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: CONTROLE -->
+    <div id="page-controle" class="page">
+      <div class="page-header">
+        <h1>Retirada e Devolução</h1>
+        <p>Registre a movimentação física dos equipamentos</p>
+      </div>
+
+      <div class="grid grid-2" style="align-items: start;">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Registrar Movimentação</span>
+          </div>
+          <div class="card-body">
+            <div id="controle-alert"></div>
+            <div class="form-group">
+              <label class="form-label">Agendamento</label>
+              <select id="ctrl-agenda" class="form-control" onchange="carregarDetalheControle()">
+                <option value="">Selecione um agendamento</option>
+              </select>
+            </div>
+
+            <div id="ctrl-detalhes" style="display:none;">
+              <div class="alert alert-info" id="ctrl-info" style="font-size:12.5px;"></div>
+
+              <div class="form-group">
+                <label class="form-label">Status da Retirada *</label>
+                <select id="ctrl-status" class="form-control">
+                  <option value="">Selecione</option>
+                  <option value="ok">✅ Retirado — tudo bem</option>
+                  <option value="dano">⚠️ Retirado — com dano</option>
+                  <option value="falta">❌ Equipamento não disponível</option>
+                  <option value="tecnico">🔧 Problema técnico</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Observações</label>
+                <textarea id="ctrl-obs" class="form-control" placeholder="Descreva qualquer ocorrência"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Resultado percebido na aula</label>
+                <textarea id="ctrl-resultado" class="form-control" placeholder="Ex: Alunos engajados, compreenderam o conceito…"></textarea>
+              </div>
+
+              <div class="note">
+                <strong>🎯 Campo importante:</strong> O resultado conecta intenção com aprendizagem real.
+              </div>
+
+              <div style="display:flex;gap:10px;">
+                <button class="btn btn-success" onclick="registrarRetirada()">📤 Registrar Retirada</button>
+                <button class="btn btn-ghost" onclick="registrarDevolucao()">📥 Registrar Devolução</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📋 Histórico (30 dias)</span>
+          </div>
+          <div class="card-body" style="padding:0;" id="controle-historico"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: INDICADORES -->
+    <div id="page-indicadores" class="page">
+      <div class="page-header">
+        <h1>Indicadores de Uso</h1>
+        <p>Dados para diálogo pedagógico — não para julgamento</p>
+      </div>
+
+      <div class="note">
+        ⚠️ <strong>Aviso:</strong> Indicadores de USO são proxies fracos de aprendizagem. Use-os para conversa e desenvolvimento, não como medida de desempenho docente.
+      </div>
+
+      <div class="form-group" style="max-width:280px;">
+        <label class="form-label">Filtrar por Professor</label>
+        <select id="ind-filtro-prof" class="form-control" onchange="renderizarIndicadores()">
+          <option value="todos">Todos os professores</option>
+        </select>
+      </div>
+
+      <div class="grid grid-4" id="ind-kpis"></div>
+
+      <div class="grid grid-2" style="margin-top:16px;">
+        <div class="card">
+          <div class="card-header"><span class="card-title">🏆 Ranking de Uso</span></div>
+          <div class="card-body" id="ind-ranking"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">📚 Ações Pedagógicas</span></div>
+          <div class="card-body" id="ind-acoes"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:16px;">
+        <div class="card">
+          <div class="card-header"><span class="card-title">⏱ Mapa de Calor — Horários</span></div>
+          <div class="card-body" id="ind-heatmap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">💻 Taxa de Uso por Equipamento</span></div>
+          <div class="card-body" id="ind-equip-taxa"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-header"><span class="card-title">👨‍🏫 Detalhamento por Professor</span></div>
+        <div class="card-body" style="padding:0;" id="ind-tabela-prof"></div>
+      </div>
+    </div>
+
+    <!-- PAGE: INTERVENÇÃO -->
+    <div id="page-intervencao" class="page">
+      <div class="page-header">
+        <h1>Intervenções Pedagógicas</h1>
+        <p>Geradas automaticamente com base nos padrões de uso</p>
+      </div>
+
+      <div class="note">
+        🎯 <strong>Propósito:</strong> Intervenção é DESENVOLVIMENTO, não controle. Dados geram conversas, não punições. O objetivo é potencializar o uso de tecnologia na prática docente.
+      </div>
+
+      <div class="inner-tabs" style="max-width:400px;">
+        <button class="inner-tab active" onclick="switchInnerTab('interv-sugeridas', this)">Sugeridas Automaticamente</button>
+        <button class="inner-tab" onclick="switchInnerTab('interv-historico', this)">Histórico Registrado</button>
+      </div>
+
+      <div id="interv-sugeridas" class="inner-tab-content active">
+        <div class="section-header">
+          <div class="section-title">Intervenções Identificadas</div>
+          <select id="interv-filtro" class="form-control" style="width:200px;" onchange="renderizarIntervencoes()">
+            <option value="">Todas</option>
+            <option value="urgente">🔴 Urgentes</option>
+            <option value="normal">🟡 Atenção</option>
+            <option value="info">🔵 Informativas</option>
+          </select>
+        </div>
+        <div id="interv-lista"></div>
+      </div>
+
+      <div id="interv-historico" class="inner-tab-content">
+        <div id="interv-hist-lista"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL: Agendamento Rápido -->
+<div class="modal-overlay" id="modal-quick">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-quick-title">Novo Agendamento</span>
+      <button class="modal-close" onclick="fecharModal('modal-quick')">×</button>
+    </div>
+    <div class="modal-body" id="modal-quick-body"></div>
+  </div>
+</div>
+
+<!-- MODAL: Intervenção -->
+<div class="modal-overlay" id="modal-interv">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Registrar Intervenção</span>
+      <button class="modal-close" onclick="fecharModal('modal-interv')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mi-prof">
+      <div class="form-group">
+        <label class="form-label">Professor</label>
+        <select id="mi-prof-sel" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tipo de Intervenção</label>
+        <select id="mi-tipo" class="form-control">
+          <option value="">Selecione</option>
+          <option value="formacao">🎓 Formação sobre ferramenta</option>
+          <option value="conversa">💬 Conversa sobre intencionalidade pedagógica</option>
+          <option value="parceria">🤝 Parceria com outro professor</option>
+          <option value="recurso">📦 Disponibilizar recurso/material</option>
+          <option value="planejamento">📋 Revisar planejamento</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">O que será feito</label>
+        <textarea id="mi-descricao" class="form-control" rows="4" placeholder="Descreva a ação específica…"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Data de Acompanhamento</label>
+        <input type="date" id="mi-data" class="form-control">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-interv')">Cancelar</button>
+      <button class="btn btn-success" onclick="salvarIntervencao()">✓ Registrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Cancelar Agendamento -->
+<div class="modal-overlay" id="modal-cancel">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Cancelar Agendamento</span>
+      <button class="modal-close" onclick="fecharModal('modal-cancel')">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:14px;color:var(--ink-3);margin-bottom:14px;">Tem certeza que deseja cancelar este agendamento?</p>
+      <div class="alert alert-warning" id="cancel-info"></div>
+      <input type="hidden" id="cancel-id">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-cancel')">Voltar</button>
+      <button class="btn btn-danger" onclick="confirmarCancelamento()">Cancelar Agendamento</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FIREBASE SDK (carregado antes do app) ══ -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+// ============================================
+// DADOS
+// ============================================
+
+// ============================================
+// USUÁRIOS & AUTENTICAÇÃO
+// ============================================
+
+const USUARIOS = [
+  // ── Administradores ──
+  { nome: "Gisele",    cargo: "CGPG",         senha: "Gi%51&c", perfil: "admin" },
+  { nome: "Guilherme", cargo: "Vice-diretor",  senha: "Gu#47$v", perfil: "admin" },
+  { nome: "Raffael",   cargo: "Diretor",       senha: "Ra@23!d", perfil: "admin" },
+  { nome: "Ricardo",   cargo: "Vice-diretor",  senha: "Ri!82*w", perfil: "admin" },
+  { nome: "Silvana",   cargo: "CGPG",         senha: "Si@36#g", perfil: "admin" },
+  // ── Professores ──
+  { nome: "Alexsandro De Oliveira Andrade",       senha: "2%FRux",  perfil: "professor" },
+  { nome: "Amanda Imamura Russo",                  senha: "&baQI6",  perfil: "professor" },
+  { nome: "Ana Paula Dos Santos",                  senha: "F9!!n3",  perfil: "professor" },
+  { nome: "Andreia Brandao Braga",                 senha: "hD5yY&",  perfil: "professor" },
+  { nome: "Angelo Jose Costa",                     senha: "Dcf3%W",  perfil: "professor" },
+  { nome: "Carlos Pereira De Souza",               senha: "1uhWD!",  perfil: "professor" },
+  { nome: "Claudinei Silva Da Conceicao Bispo",    senha: "6I!K6z",  perfil: "professor" },
+  { nome: "Cleusa Da Silva Salomao",               senha: "gVT*t8",  perfil: "professor" },
+  { nome: "Edson Gomes",                           senha: "@iZ28R",  perfil: "professor" },
+  { nome: "Eduardo Pereira Da Cruz",               senha: "BaB%l6",  perfil: "professor" },
+  { nome: "Efigenia Do Rosario Araujo",            senha: "nl3Y@k",  perfil: "professor" },
+  { nome: "Elaine Francisca Rodrigues",            senha: "L6n0!7",  perfil: "professor" },
+  { nome: "Eliana Macedo Da Mota Castro",          senha: "iC!f8i",  perfil: "professor" },
+  { nome: "Gabriel Borlinck Figueiredo",           senha: "sj!T7m",  perfil: "professor" },
+  { nome: "Gilson Santos Silva",                   senha: "DNlE0$",  perfil: "professor" },
+  { nome: "Helio Da Silva",                        senha: "3H%WkA",  perfil: "professor" },
+  { nome: "Jessica Amaral Dos Santos",             senha: "Y&5iHq",  perfil: "professor" },
+  { nome: "Livia Cristiane Alves Pereira",         senha: "8G#qr7",  perfil: "professor" },
+  { nome: "Luci Mary Venancio De Andrade Ligasacchi", senha: "W@B9@k", perfil: "professor" },
+  { nome: "Marcia Dos Reis Gaspar",                senha: "@8zNYx",  perfil: "professor" },
+  { nome: "Patricia Correa Braga Monteiro",        senha: "3hBsO#",  perfil: "professor" },
+  { nome: "Paulo Domingos Da Silva Pereira",       senha: "ao4%*R",  perfil: "professor" },
+  { nome: "Ricardo Costa Dobrowisch",              senha: "&Ei1on",  perfil: "professor" },
+  { nome: "Rita De Cassia Franca",                 senha: "u#lV7U",  perfil: "professor" },
+  { nome: "Rodrigo Alves Da Silva",                senha: "j34!Lu",  perfil: "professor" },
+  { nome: "Rosangela Piccolomo",                   senha: "*0pX*o",  perfil: "professor" },
+  { nome: "Santana Alves De Macedo",               senha: "Zy&dF5",  perfil: "professor" },
+  { nome: "Serginei Rigo De Urzedo",               senha: "*Yq1rq",  perfil: "professor" },
+  { nome: "Silvia Cirlene Pultrini",               senha: "c!H3cR",  perfil: "professor" },
+  { nome: "Sueli Maria Dos Santos Anjos",          senha: "JN5h8&",  perfil: "professor" },
+  { nome: "Tadeu Silvestre Da Silva",              senha: "x#A@H7",  perfil: "professor" },
+  { nome: "Valderlane Lucia Da Silva",             senha: "j$fU2B",  perfil: "professor" },
+  { nome: "Vanderleia Ricardo Da Silva",           senha: "4hO4@j",  perfil: "professor" },
+  { nome: "Veronica Carvalho Galan",               senha: "Rao%6j",  perfil: "professor" },
+  { nome: "Wallace Viana Evangelista",             senha: "t%9Bk1",  perfil: "professor" },
+  { nome: "Willians Alves",                        senha: "2D0e!u",  perfil: "professor" },
+  { nome: "Ysmaylla Karamy De Moura Barbosa",      senha: "JxA&F1",  perfil: "professor" }
+];
+
+const PROFESSORES = USUARIOS.filter(u => u.perfil === 'professor').map(u => u.nome);
+
+const TURMAS = [
+  "6º A","6º B","6º C","7º A","7º B","8º A","8º B","8º C","9º A","9º B",
+  "1º A","1º B","1º C","1º D","2º C","2º DES","2º ADM","3º H","3º DES","3º ADM"
+];
+
+const HORARIOS = [
+  "Aula 1 (07:00–07:50)","Aula 2 (07:50–08:40)","Aula 3 (08:40–09:30)",
+  "Aula 4 (09:30–10:20)","Aula 5 (10:20–11:10)","Aula 6 (11:10–12:00)",
+  "Aula 7 (12:00–12:50)",
+  "Aula 1 EM (14:30–15:20)","Aula 2 EM (15:20–16:10)","Aula 3 EM (16:10–17:00)",
+  "Aula 4 EM (17:00–17:50)","Aula 5 EM (17:50–18:40)","Aula 6 EM (18:40–19:30)",
+  "Aula 7 EM (19:30–20:20)"
+];
+
+const ACOES = [
+  "Enquete","Pesquisa","Atividade","Avaliação","Prova Paulista","Provão Paulista",
+  "Saresp","Saeb","Khan Academy","Matific","Tarefas SP","Leitura","Redação","Speaky","Outros"
+];
+
+const EQUIPAMENTOS = [
+  { nome: "Positivo N110", total: 35, icon: "💻" },
+  { nome: "Tablet", total: 50, icon: "📱" },
+  { nome: "ThinkPad 20x2", total: 23, icon: "💼" },
+  { nome: "Positivo Master N8440", total: 38, icon: "🖥️" },
+  { nome: "Positivo N220", total: 20, icon: "💻" },
+  { nome: "UL150 Professor", total: 9, icon: "👨‍🏫" }
+];
+
+const SALAS = [
+  { nome: "Sala de Leitura", cor: "purple", icon: "📚", tipo: "sala" },
+  { nome: "Sala Acessa", cor: "blue", icon: "🖥️", tipo: "sala" },
+  { nome: "Sala Prontos Para o Mundo", cor: "pink", icon: "🌍", tipo: "sala" },
+  { nome: "Sala Maker", cor: "orange", icon: "🛠️", tipo: "sala" },
+  { nome: "Sala de Vídeo", cor: "teal", icon: "📽️", tipo: "sala" }
+];
+
+const COR_SALA = {
+  "Sala de Leitura": "sala-leitura",
+  "Sala Acessa": "sala-acessa",
+  "Sala Maker": "sala-maker",
+  "Sala de Vídeo": "sala-video",
+  "Sala Prontos Para o Mundo": "sala-ppm"
+};
+
+// ============================================
+// STATE
+// ============================================
+
+let currentUser = null;   // nome do usuário logado
+let currentPerfil = null; // 'admin' | 'professor'
+
+let agendamentos = [];
+let controles = [];
+let intervencoes = [];
+let calMes = new Date().getMonth();
+let calAno = new Date().getFullYear();
+let diaSelecionado = null;
+let tipoRecursoAtual = 'sala';
+let recorrenciaAtual = 'nenhuma';
+let datasRecorrencia = []; // list of date strings for recurrence
+let horariosCheckados = new Set(); // key = "data|horario"
+
+// ============================================
+// FIREBASE CONFIG — substitua pelos seus valores
+// Siga o guia passo a passo para obter esses dados
+// ============================================
+
+const firebaseConfig = {
+  apiKey:            "AIzaSyCXfx8Pdt9BjhWjCMFFgc3y8PqQVL38bko",
+  authDomain:        "sigma-simioni.firebaseapp.com",
+  projectId:         "sigma-simioni",
+  storageBucket:     "sigma-simioni.firebasestorage.app",
+  messagingSenderId: "922087056724",
+  appId:             "1:922087056724:web:7b7a0e130c13c45f0e54c1"
+};
+
+// Coleções no Firestore
+const COL_AG    = 'agendamentos';
+const COL_CTRL  = 'controles';
+const COL_INTERV = 'intervencoes';
+
+let db = null;
+let firestoreConectado = false;
+let _listenersAtivos = false;
+
+function inicializarFirebase() {
+  // Verifica se o config foi preenchido
+  if (firebaseConfig.apiKey.includes('COLE_')) {
+    console.warn('⚠️ Firebase não configurado — usando localStorage.');
+    atualizarStatusConexao(false, 'Não configurado');
+    carregarLocal();
+    return;
+  }
+  try {
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    db = firebase.firestore();
+    // Habilita cache offline automático
+    db.enablePersistence({ synchronizeTabs: true })
+      .catch(err => console.warn('Persistence:', err.code));
+
+    firestoreConectado = true;
+    atualizarStatusConexao(true);
+    configurarListenersFirebase();
+  } catch(e) {
+    console.error('Erro Firebase:', e);
+    atualizarStatusConexao(false, 'Erro de conexão');
+    carregarLocal();
+  }
+}
+
+function atualizarStatusConexao(ok, msg) {
+  const el = document.getElementById('status-conexao');
+  if (!el) return;
+  if (ok) {
+    el.innerHTML = '🟢 Nuvem ativa';
+    el.style.color = '#4ade80';
+  } else {
+    el.innerHTML = `🟡 ${msg || 'Modo local'}`;
+    el.style.color = '#fbbf24';
+  }
+}
+
+// ── Listeners em tempo real ──────────────────
+function configurarListenersFirebase() {
+  if (_listenersAtivos) return;
+  _listenersAtivos = true;
+
+  db.collection(COL_AG).onSnapshot(snap => {
+    agendamentos = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    salvarLocal(); // mantém cache offline
+    if (currentUser) {
+      renderDashboard();
+      renderCalendario();
+      if (diaSelecionado) selecionarDia(diaSelecionado);
+    }
+  }, err => console.error('Listener agendamentos:', err));
+
+  db.collection(COL_CTRL).onSnapshot(snap => {
+    controles = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    salvarLocal();
+  }, err => console.error('Listener controles:', err));
+
+  db.collection(COL_INTERV).onSnapshot(snap => {
+    intervencoes = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    salvarLocal();
+    if (currentUser && currentPerfil === 'admin') renderizarIntervencoes();
+  }, err => console.error('Listener intervenções:', err));
+}
+
+// ── Gravar no Firestore ──────────────────────
+async function fbSet(colecao, id, dados) {
+  if (!firestoreConectado || !db) return;
+  try {
+    // Remove campos undefined antes de enviar
+    const clean = JSON.parse(JSON.stringify(dados));
+    await db.collection(colecao).doc(id).set(clean);
+  } catch(e) {
+    console.error(`Erro fbSet ${colecao}/${id}:`, e);
+    showAlert('alert-agendamento', '⚠️ Falha ao salvar na nuvem. Dados salvos localmente.', 'warning');
+  }
+}
+
+async function fbUpdate(colecao, id, dados) {
+  if (!firestoreConectado || !db) return;
+  try {
+    const clean = JSON.parse(JSON.stringify(dados));
+    await db.collection(colecao).doc(id).update(clean);
+  } catch(e) {
+    console.error(`Erro fbUpdate ${colecao}/${id}:`, e);
+  }
+}
+
+// ── localStorage (cache offline) ────────────
+function salvarLocal() {
+  localStorage.setItem('sigma3_ag',    JSON.stringify(agendamentos));
+  localStorage.setItem('sigma3_ctrl',  JSON.stringify(controles));
+  localStorage.setItem('sigma3_interv',JSON.stringify(intervencoes));
+}
+
+function carregarLocal() {
+  agendamentos = JSON.parse(localStorage.getItem('sigma3_ag')    || localStorage.getItem('sigma2_ag')    || '[]');
+  controles    = JSON.parse(localStorage.getItem('sigma3_ctrl')   || localStorage.getItem('sigma2_ctrl')   || '[]');
+  intervencoes = JSON.parse(localStorage.getItem('sigma3_interv') || localStorage.getItem('sigma2_interv') || '[]');
+}
+
+// ── salvar() genérico (compatibilidade) ─────
+function salvar() { salvarLocal(); }
+
+function gerarId() {
+  return Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+}
+
+function fmtData(d) {
+  if (!d) return '—';
+  return new Date(d + (d.length === 10 ? 'T00:00:00' : '')).toLocaleDateString('pt-BR');
+}
+
+function fmtDataHora(d) {
+  if (!d) return '—';
+  return new Date(d).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+}
+
+function hoje() {
+  return new Date().toISOString().split('T')[0];
+}
+
+// ============================================
+// AUTENTICAÇÃO
+// ============================================
+
+function onLoginNomeChange() {
+  // Clear password when user changes name
+  document.getElementById('login-senha').value = '';
+  document.getElementById('login-error').style.display = 'none';
+}
+
+function fazerLogin() {
+  const nome = document.getElementById('login-nome').value;
+  const senha = document.getElementById('login-senha').value;
+  const errEl = document.getElementById('login-error');
+
+  if (!nome) { errEl.style.display=''; errEl.textContent='⚠️ Selecione seu nome.'; return; }
+  if (!senha) { errEl.style.display=''; errEl.textContent='⚠️ Digite sua senha.'; return; }
+
+  const usuario = USUARIOS.find(u => u.nome === nome && u.senha === senha);
+  if (!usuario) {
+    errEl.style.display='';
+    errEl.textContent='❌ Senha incorreta. Tente novamente.';
+    document.getElementById('login-senha').value = '';
+    document.getElementById('login-senha').focus();
+    return;
+  }
+
+  currentUser = usuario.nome;
+  currentPerfil = usuario.perfil;
+
+  // Update topbar
+  const initials = currentUser.split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase();
+  const avatarEl = document.getElementById('topbar-avatar');
+  avatarEl.textContent = initials;
+  avatarEl.className = `user-avatar ${currentPerfil}`;
+  document.getElementById('topbar-username').textContent = currentUser.split(' ')[0] + (currentPerfil === 'admin' ? ' 👑' : '');
+
+  // Control nav visibility
+  const adminOnly = ['nav-indicadores', 'nav-intervencao'];
+  adminOnly.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = currentPerfil === 'admin' ? '' : 'none';
+  });
+
+  // Setup professor field in agendamento
+  ajustarFormularioAgendamento();
+
+  // Hide login screen
+  document.getElementById('login-screen').style.display = 'none';
+}
+
+function ajustarFormularioAgendamento() {
+  const sel = document.getElementById('ag-prof');
+  const locked = document.getElementById('ag-prof-locked');
+  const hint = document.getElementById('ag-admin-hint');
+
+  if (currentPerfil === 'professor') {
+    sel.style.display = 'none';
+    locked.style.display = '';
+    locked.textContent = '👤 ' + currentUser;
+    sel.value = currentUser;
+    if (hint) hint.style.display = 'none';
+  } else {
+    sel.style.display = '';
+    locked.style.display = 'none';
+    if (hint) hint.style.display = '';
+    sel.value = '';
+  }
+  verificarDisponibilidadeForm();
+}
+
+function confirmarLogout() {
+  if (confirm('Deseja sair do sistema?')) {
+    currentUser = null;
+    currentPerfil = null;
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('login-nome').value = '';
+    document.getElementById('login-senha').value = '';
+    document.getElementById('login-error').style.display = 'none';
+    // Reset to dashboard
+    navegarPara('dashboard');
+  }
+}
+
+// ============================================
+// NAVIGATION
+// ============================================
+
+const PAGE_TITLES = {
+  dashboard: 'Dashboard',
+  calendario: 'Calendário',
+  agendamento: 'Novo Agendamento',
+  salas: 'Salas & Espaços',
+  equipamentos: 'Equipamentos',
+  controle: 'Retirada/Devolução',
+  indicadores: 'Indicadores',
+  intervencao: 'Intervenções Pedagógicas'
+};
+
+function navegarPara(page, el) {
+  // Bloquear páginas admin para professores
+  const adminPages = ['indicadores', 'intervencao'];
+  if (currentPerfil === 'professor' && adminPages.includes(page)) return;
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  document.getElementById('page-' + page).classList.add('active');
+  document.getElementById('topbar-title').textContent = PAGE_TITLES[page] || page;
+
+  if (el) el.classList.add('active');
+  else {
+    document.querySelectorAll('.nav-item').forEach(n => {
+      if (n.dataset.page === page) n.classList.add('active');
+    });
+  }
+
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'calendario') renderCalendario();
+  if (page === 'indicadores') renderizarIndicadores();
+  if (page === 'intervencao') renderizarIntervencoes();
+  if (page === 'controle') { popularSelectControle(); renderHistoricoControle(); }
+  if (page === 'equipamentos') renderEquipamentos();
+  if (page === 'salas') atualizarStatusSalas();
+  if (page === 'agendamento') ajustarFormularioAgendamento();
+}
+
+function switchInnerTab(id, btn) {
+  const parent = btn.closest('.page');
+  parent.querySelectorAll('.inner-tab').forEach(b => b.classList.remove('active'));
+  parent.querySelectorAll('.inner-tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+  if (id === 'interv-historico') renderHistoricoIntervencoes();
+}
+
+// ============================================
+// TOPBAR DATE
+// ============================================
+
+function atualizarData() {
+  const agora = new Date();
+  document.getElementById('topbar-date').textContent =
+    agora.toLocaleDateString('pt-BR', { weekday:'short', day:'2-digit', month:'short', year:'numeric' }).replace(',', '');
+}
+
+// ============================================
+// DASHBOARD
+// ============================================
+
+function renderDashboard() {
+  const hj = hoje();
+  const ag = agendamentos.filter(a => a.status !== 'cancelado');
+
+  // KPIs
+  const emUsaHoje = ag.filter(a => a.data === hj).length;
+  const semana7 = new Date(); semana7.setDate(semana7.getDate() + 7);
+  const proxSemana = ag.filter(a => a.data >= hj && new Date(a.data + 'T00:00') <= semana7).length;
+  const totalEquip = EQUIPAMENTOS.reduce((s, e) => s + e.total, 0);
+  const emUsoEquip = ag.filter(a => a.data === hj && a.status === 'em-uso').reduce((s, a) => s + (a.quantidade || 0), 0);
+  const intervCount = gerarIntervencoesAuto().filter(i => i.urgencia).length;
+
+  document.getElementById('kpis-dashboard').innerHTML = `
+    <div class="kpi-card blue">
+      <div class="kpi-icon">📅</div>
+      <div class="kpi-value">${emUsaHoje}</div>
+      <div class="kpi-label">Agendamentos Hoje</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-icon">📦</div>
+      <div class="kpi-value">${totalEquip - emUsoEquip}</div>
+      <div class="kpi-label">Equipamentos Livres</div>
+      <div class="kpi-sub">de ${totalEquip} total</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-icon">🗓️</div>
+      <div class="kpi-value">${proxSemana}</div>
+      <div class="kpi-label">Agend. Próx. 7 Dias</div>
+    </div>
+    <div class="kpi-card red" style="cursor:pointer;" onclick="navegarPara('intervencao')">
+      <div class="kpi-icon">🎯</div>
+      <div class="kpi-value">${intervCount}</div>
+      <div class="kpi-label">Intervenções Urgentes</div>
+    </div>
+  `;
+
+  // Próximos
+  const proximos = ag.filter(a => a.data >= hj)
+    .sort((a, b) => a.data.localeCompare(b.data) || a.horario.localeCompare(b.horario))
+    .slice(0, 8);
+
+  if (proximos.length === 0) {
+    document.getElementById('dash-proximos').innerHTML = `
+      <div class="empty-state"><div class="empty-state-icon">📅</div>
+      <div class="empty-state-title">Sem agendamentos</div>
+      <div class="empty-state-sub">Nenhum nos próximos 7 dias</div></div>`;
+  } else {
+    document.getElementById('dash-proximos').innerHTML = proximos.map(a => `
+      <div class="equip-row" style="padding:10px 16px;">
+        <div class="equip-icon">${a.sala ? getSalaIcon(a.sala) : '💻'}</div>
+        <div class="equip-info">
+          <div class="equip-name">${a.professor} ${auditBadge(a)}</div>
+          <div class="equip-count">${fmtData(a.data)} · ${a.horario.split(' ')[0]+' '+a.horario.split(' ')[1]} · ${a.turma}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          ${a.sala ? `<span class="badge badge-${getSalaBadge(a.sala)}">${a.sala.replace('Sala de ','').replace('Sala ','')}</span>` : `<span class="badge badge-gray">${a.equipamento}</span>`}
+          ${currentPerfil === 'admin' ? `<button class="btn btn-ghost btn-sm" onclick="abrirEditarAgendamento('${a.id}')" title="Editar">✏️</button>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Status salas hoje
+  let salasHtml = '';
+  SALAS.forEach(s => {
+    const ocupada = ag.filter(a => a.data === hj && a.sala === s.nome).length;
+    const cor = ocupada > 0 ? 'red' : 'green';
+    const txt = ocupada > 0 ? `Ocupada (${ocupada} agend.)` : 'Disponível';
+    salasHtml += `
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <span style="font-size:20px;">${s.icon}</span>
+        <div style="flex:1;font-size:13px;font-weight:600;">${s.nome}</div>
+        <span class="badge badge-${cor}">${txt}</span>
+      </div>`;
+  });
+  document.getElementById('dash-salas').innerHTML = salasHtml;
+
+  // Equipamentos
+  let equipHtml = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;">';
+  EQUIPAMENTOS.forEach(eq => {
+    const emUso = ag.filter(a => a.data === hj && a.equipamento === eq.nome && a.status === 'em-uso')
+      .reduce((s, a) => s + (a.quantidade || 0), 0);
+    const livre = eq.total - emUso;
+    const pct = Math.round((emUso / eq.total) * 100);
+    const cor = pct > 70 ? '#dc2626' : pct > 40 ? '#d97706' : '#059669';
+    equipHtml += `
+      <div class="equip-row" style="border:1px solid var(--border);border-radius:8px;padding:12px 14px;background:white;">
+        <div class="equip-icon">${eq.icon}</div>
+        <div class="equip-info">
+          <div class="equip-name">${eq.nome}</div>
+          <div class="equip-count">${livre} livres de ${eq.total}</div>
+          <div class="progress"><div class="progress-fill" style="width:${pct}%;background:${cor};"></div></div>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:${cor};">${pct}%</div>
+      </div>`;
+  });
+  equipHtml += '</div>';
+  document.getElementById('dash-equip').innerHTML = equipHtml;
+
+  // Badge intervenções
+  const badge = document.getElementById('badge-intervencao');
+  if (intervCount > 0) { badge.style.display = ''; badge.textContent = intervCount; }
+  else badge.style.display = 'none';
+}
+
+// ============================================
+// CALENDÁRIO
+// ============================================
+
+function renderCalendario() {
+  const data = new Date(calAno, calMes, 1);
+  const nomes = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  document.getElementById('cal-month-label').textContent = nomes[calMes] + ' ' + calAno;
+
+  const primeiroDia = data.getDay();
+  const diasMes = new Date(calAno, calMes + 1, 0).getDate();
+  const hj = hoje();
+
+  let html = '';
+  const semana = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  semana.forEach(d => html += `<div class="cal-day-header">${d}</div>`);
+
+  for (let i = 0; i < primeiroDia; i++) {
+    const dia = new Date(calAno, calMes, -primeiroDia + i + 1).getDate();
+    html += `<div class="cal-day other-month"><div class="cal-day-num">${dia}</div></div>`;
+  }
+
+  for (let d = 1; d <= diasMes; d++) {
+    const dataStr = `${calAno}-${String(calMes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const agsDia = agendamentos.filter(a => a.data === dataStr && a.status !== 'cancelado');
+    const isHoje = dataStr === hj;
+    const isSel = diaSelecionado === dataStr;
+
+    let cls = 'cal-day';
+    if (isHoje) cls += ' today';
+    if (agsDia.length > 0) cls += ' has-booking';
+    if (isSel) cls += ' selected';
+
+    const eventos = agsDia.slice(0, 3).map(a => {
+      const cls2 = a.sala ? COR_SALA[a.sala] || 'equipamento' : 'equipamento';
+      const label = a.sala ? a.sala.replace('Sala de ','').replace('Sala ','') : a.professor;
+      return `<div class="cal-event ${cls2}" title="${a.professor} – ${a.sala || a.equipamento}">${label}</div>`;
+    }).join('');
+
+    const mais = agsDia.length > 3 ? `<div style="font-size:10px;color:var(--ink-3);padding:1px 3px;">+${agsDia.length-3}</div>` : '';
+
+    html += `
+      <div class="${cls}" onclick="selecionarDia('${dataStr}')">
+        <div class="cal-day-num">${d}</div>
+        ${eventos}${mais}
+        <button class="cal-add-btn" onclick="event.stopPropagation();agendarDiaRapido('${dataStr}')">+</button>
+      </div>`;
+  }
+
+  document.getElementById('calendar-grid').innerHTML = html;
+}
+
+function mudarMes(dir) {
+  calMes += dir;
+  if (calMes < 0) { calMes = 11; calAno--; }
+  if (calMes > 11) { calMes = 0; calAno++; }
+  renderCalendario();
+}
+
+function selecionarDia(dataStr) {
+  diaSelecionado = dataStr;
+  renderCalendario();
+
+  const agsDia = agendamentos.filter(a => a.data === dataStr && a.status !== 'cancelado')
+    .sort((a, b) => a.horario.localeCompare(b.horario));
+
+  document.getElementById('day-detail-title').textContent = fmtData(dataStr);
+  document.getElementById('btn-agendar-dia').style.display = '';
+
+  if (agsDia.length === 0) {
+    document.getElementById('day-detail-body').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">✅</div>
+        <div class="empty-state-title">Dia livre!</div>
+        <div class="empty-state-sub">Nenhum agendamento neste dia.</div>
+      </div>`;
+    return;
+  }
+
+  // Mostrar todos os horários com status
+  let html = '<div class="time-slots">';
+  HORARIOS.forEach(h => {
+    const agHorario = agsDia.filter(a => a.horario === h);
+    if (agHorario.length > 0) {
+      agHorario.forEach(a => {
+        const cor = a.sala ? getSalaBadge(a.sala) : 'gray';
+        html += `
+          <div class="time-slot booked">
+            <div class="slot-time">${h.split('(')[1]?.replace(')','') || h}</div>
+            <div class="slot-content">
+              <div class="slot-name">${a.professor} — ${a.turma} ${auditBadge(a)}</div>
+              <div class="slot-detail">${a.sala || a.equipamento + (a.quantidade ? ' ('+a.quantidade+' unid.)' : '')}</div>
+            </div>
+            <div class="slot-status" style="display:flex;align-items:center;gap:6px;">
+              <span class="badge badge-${cor}">${a.sala ? a.sala.replace('Sala ','').replace('de Vídeo','Vídeo') : a.equipamento}</span>
+              ${currentPerfil === 'admin' ? `<button class="btn btn-ghost btn-sm" onclick="abrirEditarAgendamento('${a.id}')" title="Editar agendamento">✏️</button>` : ''}
+            </div>
+          </div>`;
+      });
+    }
+  });
+  html += '</div>';
+
+  document.getElementById('day-detail-body').innerHTML = html;
+}
+
+function agendarDia() {
+  if (diaSelecionado) {
+    document.getElementById('ag-data').value = diaSelecionado;
+  }
+  navegarPara('agendamento');
+}
+
+function agendarDiaRapido(dataStr) {
+  document.getElementById('ag-data').value = dataStr;
+  navegarPara('agendamento');
+  verificarDisponibilidadeForm();
+}
+
+function getSalaIcon(sala) {
+  const m = { 'Sala de Leitura':'📚','Sala Acessa':'🖥️','Sala Maker':'🛠️','Sala de Vídeo':'📽️','Sala Prontos Para o Mundo':'🌍' };
+  return m[sala] || '💻';
+}
+
+function getSalaBadge(sala) {
+  const m = { 'Sala de Leitura':'purple','Sala Acessa':'blue','Sala Maker':'orange','Sala de Vídeo':'teal','Sala Prontos Para o Mundo':'pink' };
+  return m[sala] || 'gray';
+}
+
+// ============================================
+// AGENDAMENTO
+// ============================================
+
+// ============================================
+// AGENDAMENTO — MULTI-SLOT + RECORRÊNCIA
+// ============================================
+
+function selecionarTipoRecurso(tipo, btn) {
+  tipoRecursoAtual = tipo;
+  document.querySelectorAll('.tipo-btn').forEach(b => b.classList.remove('active', 'btn-primary'));
+  btn.classList.add('active');
+  document.getElementById('recurso-sala').style.display = tipo === 'sala' ? '' : 'none';
+  document.getElementById('recurso-equipamento').style.display = tipo === 'equipamento' ? '' : 'none';
+  horariosCheckados.clear();
+  verificarDisponibilidadeForm();
+}
+
+function selecionarRecorrencia(tipo, btn) {
+  recorrenciaAtual = tipo;
+  document.querySelectorAll('.rec-btn[data-rec]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const configEl = document.getElementById('rec-config');
+  const unicaEl = document.getElementById('rec-unica');
+
+  if (tipo === 'nenhuma') {
+    configEl.style.display = 'none';
+    unicaEl.style.display = '';
+    datasRecorrencia = [];
+    horariosCheckados.clear();
+    verificarDisponibilidadeForm();
+  } else {
+    configEl.style.display = '';
+    unicaEl.style.display = 'none';
+    // Set default range
+    const ini = document.getElementById('ag-data-inicio');
+    const fim = document.getElementById('ag-data-fim');
+    if (!ini.value) ini.value = hoje();
+    if (!fim.value) {
+      const d = new Date(); d.setMonth(d.getMonth() + 1);
+      fim.value = d.toISOString().split('T')[0];
+    }
+    gerarDatasRecorrencia();
+  }
+}
+
+function gerarDatasRecorrencia() {
+  const ini = document.getElementById('ag-data-inicio').value;
+  const fim = document.getElementById('ag-data-fim').value;
+  if (!ini || !fim) return;
+
+  datasRecorrencia = [];
+  const start = new Date(ini + 'T00:00');
+  const end = new Date(fim + 'T00:00');
+  const step = recorrenciaAtual === 'semanal' ? 7 : recorrenciaAtual === 'quinzenal' ? 14 : 30;
+
+  let cur = new Date(start);
+  while (cur <= end) {
+    datasRecorrencia.push(cur.toISOString().split('T')[0]);
+    if (recorrenciaAtual === 'mensal') {
+      cur.setMonth(cur.getMonth() + 1);
+    } else {
+      cur.setDate(cur.getDate() + step);
+    }
+    if (datasRecorrencia.length > 52) break; // safety cap
+  }
+
+  const el = document.getElementById('datas-geradas');
+  el.innerHTML = `<span style="color:var(--blue);font-weight:600;">${datasRecorrencia.length} datas</span>: ${datasRecorrencia.slice(0,5).map(d => fmtData(d)).join(', ')}${datasRecorrencia.length > 5 ? ` … +${datasRecorrencia.length-5} mais` : ''}`;
+
+  horariosCheckados.clear();
+  renderSlotPicker();
+  atualizarSummary();
+}
+
+function getDatasAtivas() {
+  if (recorrenciaAtual === 'nenhuma') {
+    const d = document.getElementById('ag-data').value;
+    return d ? [d] : [];
+  }
+  return datasRecorrencia;
+}
+
+function getRecursoAtual() {
+  return tipoRecursoAtual === 'sala'
+    ? document.getElementById('ag-sala').value
+    : document.getElementById('ag-equip').value;
+}
+
+function verificarDisponibilidadeForm() {
+  const recurso = getRecursoAtual();
+  const prof = document.getElementById('ag-prof').value;
+
+  // Painel de agendamentos recorrentes do professor
+  if (prof) renderProfRecorrentes(prof);
+
+  if (!recurso) {
+    document.getElementById('slot-picker-rows').innerHTML =
+      '<div style="padding:14px;text-align:center;font-size:12.5px;color:var(--ink-3);">Selecione um recurso primeiro</div>';
+    return;
+  }
+  renderSlotPicker();
+}
+
+function renderSlotPicker() {
+  const recurso = getRecursoAtual();
+  const datas = getDatasAtivas();
+  if (!recurso || datas.length === 0) {
+    document.getElementById('slot-picker-rows').innerHTML =
+      '<div style="padding:14px;text-align:center;font-size:12.5px;color:var(--ink-3);">Selecione recurso e data</div>';
+    return;
+  }
+
+  const qtd = parseInt(document.getElementById('ag-qtd')?.value || 1);
+
+  // If multiple dates (recurrence), show by horario, aggregate availability
+  if (datas.length > 1) {
+    let html = '';
+    HORARIOS.forEach(h => {
+      const livresNasDatas = datas.filter(d => {
+        if (tipoRecursoAtual === 'sala') {
+          return !agendamentos.some(a => a.data === d && a.horario === h && a.sala === recurso && a.status !== 'cancelado');
+        } else {
+          const eqObj = EQUIPAMENTOS.find(e => e.nome === recurso);
+          const res = agendamentos.filter(a => a.data === d && a.horario === h && a.equipamento === recurso && a.status !== 'cancelado')
+            .reduce((s, a) => s + (a.quantidade || 0), 0);
+          return (eqObj.total - res) >= qtd;
+        }
+      });
+      const chave = `*|${h}`; // use wildcard for multi-date
+      const checked = horariosCheckados.has(chave);
+      const available = livresNasDatas.length;
+      const total = datas.length;
+
+      html += `
+        <div class="slot-picker-row">
+          <input type="checkbox" class="slot-check" ${checked ? 'checked' : ''} ${available === 0 ? 'disabled' : ''}
+            onchange="toggleSlotCheck('*|${h.replace(/'/g,"\\'")}', this.checked)">
+          <div class="slot-picker-label ${available === 0 ? 'occupied' : ''}">
+            ${h.split('(')[0].trim()}
+            <span style="font-size:11px;color:var(--ink-3);">(${h.split('(')[1]?.replace(')','') || ''})</span>
+          </div>
+          <div style="font-size:11px;font-weight:600;${available===total?'color:var(--green)':available===0?'color:var(--red)':'color:var(--amber)'};">
+            ${available}/${total} datas livres
+          </div>
+          <div class="slot-status-dot ${available > 0 ? 'free' : 'occupied'}"></div>
+        </div>`;
+    });
+    document.getElementById('slot-picker-rows').innerHTML = html;
+  } else {
+    // Single date
+    const data = datas[0];
+    let html = '';
+    HORARIOS.forEach(h => {
+      const chave = `${data}|${h}`;
+      let ocupado = false;
+      if (tipoRecursoAtual === 'sala') {
+        ocupado = agendamentos.some(a => a.data === data && a.horario === h && a.sala === recurso && a.status !== 'cancelado');
+      } else {
+        const eqObj = EQUIPAMENTOS.find(e => e.nome === recurso);
+        const res = agendamentos.filter(a => a.data === data && a.horario === h && a.equipamento === recurso && a.status !== 'cancelado')
+          .reduce((s, a) => s + (a.quantidade || 0), 0);
+        ocupado = (eqObj.total - res) < qtd;
+      }
+      const checked = horariosCheckados.has(chave);
+      html += `
+        <div class="slot-picker-row">
+          <input type="checkbox" class="slot-check" ${checked ? 'checked' : ''} ${ocupado ? 'disabled' : ''}
+            onchange="toggleSlotCheck('${chave.replace(/'/g,"\\'")}', this.checked)">
+          <div class="slot-picker-label ${ocupado ? 'occupied' : ''}">
+            ${h.split('(')[0].trim()}
+            <span style="font-size:11px;color:var(--ink-3);">(${h.split('(')[1]?.replace(')','') || ''})</span>
+          </div>
+          <div class="slot-status-dot ${ocupado ? 'occupied' : 'free'}"></div>
+          <span class="badge ${ocupado ? 'badge-red' : 'badge-green'}" style="font-size:10.5px;">${ocupado ? 'Ocupado' : 'Livre'}</span>
+        </div>`;
+    });
+    document.getElementById('slot-picker-rows').innerHTML = html;
+  }
+
+  atualizarSummary();
+}
+
+function toggleSlotCheck(chave, checked) {
+  if (checked) horariosCheckados.add(chave);
+  else horariosCheckados.delete(chave);
+  atualizarSummary();
+  renderResumoSelecionados();
+}
+
+function marcarTodosSlots(marcar) {
+  const recurso = getRecursoAtual();
+  const datas = getDatasAtivas();
+  const qtd = parseInt(document.getElementById('ag-qtd')?.value || 1);
+
+  horariosCheckados.clear();
+
+  if (marcar) {
+    if (datas.length > 1) {
+      HORARIOS.forEach(h => {
+        const livres = datas.some(d => {
+          if (tipoRecursoAtual === 'sala') {
+            return !agendamentos.some(a => a.data === d && a.horario === h && a.sala === recurso && a.status !== 'cancelado');
+          } else {
+            const eqObj = EQUIPAMENTOS.find(e => e.nome === recurso);
+            const res = agendamentos.filter(a => a.data === d && a.horario === h && a.equipamento === recurso && a.status !== 'cancelado')
+              .reduce((s, a) => s + (a.quantidade || 0), 0);
+            return (eqObj.total - res) >= qtd;
+          }
+        });
+        if (livres) horariosCheckados.add(`*|${h}`);
+      });
+    } else if (datas[0]) {
+      const d = datas[0];
+      HORARIOS.forEach(h => {
+        let livre = true;
+        if (tipoRecursoAtual === 'sala') {
+          livre = !agendamentos.some(a => a.data === d && a.horario === h && a.sala === recurso && a.status !== 'cancelado');
+        } else {
+          const eqObj = EQUIPAMENTOS.find(e => e.nome === recurso);
+          const res = agendamentos.filter(a => a.data === d && a.horario === h && a.equipamento === recurso && a.status !== 'cancelado')
+            .reduce((s, a) => s + (a.quantidade || 0), 0);
+          livre = (eqObj.total - res) >= qtd;
+        }
+        if (livre) horariosCheckados.add(`${d}|${h}`);
+      });
+    }
+  }
+
+  renderSlotPicker();
+  atualizarSummary();
+  renderResumoSelecionados();
+}
+
+function atualizarSummary() {
+  const count = horariosCheckados.size;
+  const summaryEl = document.getElementById('slots-summary');
+  const btn = document.getElementById('btn-confirmar');
+  if (count > 0) {
+    summaryEl.style.display = '';
+    document.getElementById('slots-count').textContent = count;
+    const datas = getDatasAtivas();
+    document.getElementById('slots-datas').textContent = datas.length > 1
+      ? `${datas.length} datas (recorrência)`
+      : fmtData(datas[0]) || '—';
+    btn.textContent = count === 1 ? '✓ Confirmar Agendamento' : `✓ Confirmar ${count} Agendamentos`;
+  } else {
+    summaryEl.style.display = 'none';
+    btn.textContent = '✓ Confirmar Agendamento';
+  }
+  renderResumoSelecionados();
+}
+
+function renderResumoSelecionados() {
+  const el = document.getElementById('sugestoes-horarios');
+  if (horariosCheckados.size === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">☑️</div><div class="empty-state-title">Marque os horários ao lado</div><div class="empty-state-sub">Você pode selecionar múltiplos horários de uma vez</div></div>';
+    return;
+  }
+
+  const recurso = getRecursoAtual();
+  const icon = tipoRecursoAtual === 'sala' ? getSalaIcon(recurso) : '💻';
+  const badge = tipoRecursoAtual === 'sala' ? getSalaBadge(recurso) : 'gray';
+  const datas = getDatasAtivas();
+  const isMulti = datas.length > 1;
+
+  let html = `<div style="margin-bottom:12px;"><span class="badge badge-${badge}">${icon} ${recurso || '—'}</span></div>`;
+
+  if (isMulti) {
+    // Group by horário
+    const porHorario = {};
+    horariosCheckados.forEach(chave => {
+      const [, h] = chave.split('|');
+      if (!porHorario[h]) porHorario[h] = [];
+      // Count available dates
+      const livres = datas.filter(d => {
+        if (tipoRecursoAtual === 'sala') {
+          return !agendamentos.some(a => a.data === d && a.horario === h && a.sala === recurso && a.status !== 'cancelado');
+        }
+        return true;
+      });
+      porHorario[h] = livres;
+    });
+
+    Object.entries(porHorario).forEach(([h, livres]) => {
+      html += `
+        <div style="background:var(--green-light);border-radius:7px;padding:9px 12px;margin-bottom:7px;border-left:3px solid var(--green);">
+          <div style="font-size:13px;font-weight:700;color:var(--green);">${h.split('(')[0].trim()}</div>
+          <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">${livres.length} datas · ${livres.slice(0,3).map(d=>fmtData(d)).join(', ')}${livres.length>3?'…':''}</div>
+        </div>`;
+    });
+  } else {
+    const data = datas[0];
+    horariosCheckados.forEach(chave => {
+      const [, h] = chave.split('|');
+      html += `
+        <div style="background:var(--green-light);border-radius:7px;padding:9px 12px;margin-bottom:7px;border-left:3px solid var(--green);">
+          <div style="font-size:13px;font-weight:700;color:var(--green);">${h.split('(')[0].trim()}</div>
+          <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">${fmtData(data)} · ${h.split('(')[1]?.replace(')','') || ''}</div>
+        </div>`;
+    });
+  }
+
+  el.innerHTML = html;
+}
+
+function renderProfRecorrentes(prof) {
+  const el = document.getElementById('prof-recorrentes');
+  const ag = agendamentos.filter(a => a.professor === prof && a.status !== 'cancelado');
+
+  if (ag.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📌</div><div class="empty-state-title">Sem agendamentos anteriores</div><div class="empty-state-sub">Primeiro agendamento deste professor</div></div>';
+    return;
+  }
+
+  // Detect patterns: same resource + same horario used multiple times
+  const padroes = {};
+  ag.forEach(a => {
+    const recurso = a.sala || a.equipamento;
+    const chave = `${recurso}|${a.horario}`;
+    if (!padroes[chave]) padroes[chave] = { recurso, horario: a.horario, count: 0, datas: [] };
+    padroes[chave].count++;
+    padroes[chave].datas.push(a.data);
+  });
+
+  const sorted = Object.values(padroes).sort((a, b) => b.count - a.count).slice(0, 6);
+
+  let html = `<div style="font-size:12px;color:var(--ink-3);margin-bottom:10px;">Padrões mais frequentes de <strong>${prof}</strong>:</div>`;
+  sorted.forEach(p => {
+    const icon = SALAS.find(s => s.nome === p.recurso)?.icon || '💻';
+    const badge = getSalaBadge(p.recurso);
+    html += `
+      <div class="equip-row" style="cursor:pointer;padding:8px 4px;" onclick="aplicarPadrao('${p.recurso.replace(/'/g,"\\'")}','${p.horario.replace(/'/g,"\\'")}')">
+        <div style="font-size:18px;">${icon}</div>
+        <div class="equip-info">
+          <div class="equip-name" style="font-size:12.5px;">${p.recurso}</div>
+          <div class="equip-count">${p.horario.split('(')[0].trim()} · ${p.count}× usado</div>
+        </div>
+        <span class="badge badge-${badge}" style="font-size:10px;">Usar →</span>
+      </div>`;
+  });
+
+  el.innerHTML = html;
+}
+
+function aplicarPadrao(recurso, horario) {
+  const sala = SALAS.find(s => s.nome === recurso);
+  if (sala) {
+    selecionarTipoRecurso('sala', document.querySelector('.tipo-btn[data-tipo="sala"]'));
+    document.getElementById('ag-sala').value = recurso;
+  } else {
+    selecionarTipoRecurso('equipamento', document.querySelector('.tipo-btn[data-tipo="equipamento"]'));
+    document.getElementById('ag-equip').value = recurso;
+  }
+  // select the horario by checking its checkbox after render
+  verificarDisponibilidadeForm();
+  setTimeout(() => {
+    const datas = getDatasAtivas();
+    datas.forEach(d => {
+      const chave = datas.length > 1 ? `*|${horario}` : `${d}|${horario}`;
+      horariosCheckados.add(chave);
+    });
+    renderSlotPicker();
+    atualizarSummary();
+  }, 50);
+}
+
+function registrarAgendamento() {
+  // Para professor: usar seu próprio nome; para admin: usar o selecionado
+  const prof = currentPerfil === 'professor'
+    ? currentUser
+    : document.getElementById('ag-prof').value;
+  const turma = document.getElementById('ag-turma').value;
+  const acao = document.getElementById('ag-acao').value;
+  const objetivo = document.getElementById('ag-objetivo').value;
+  const sala = tipoRecursoAtual === 'sala' ? document.getElementById('ag-sala').value : null;
+  const equip = tipoRecursoAtual === 'equipamento' ? document.getElementById('ag-equip').value : null;
+  const qtd = tipoRecursoAtual === 'equipamento' ? parseInt(document.getElementById('ag-qtd').value) : null;
+
+  if (!prof || !turma || !acao) {
+    showAlert('alert-agendamento', '⚠️ Preencha professor, turma e ação pedagógica.', 'warning'); return;
+  }
+  if (tipoRecursoAtual === 'sala' && !sala) {
+    showAlert('alert-agendamento', '⚠️ Selecione uma sala.', 'warning'); return;
+  }
+  if (tipoRecursoAtual === 'equipamento' && !equip) {
+    showAlert('alert-agendamento', '⚠️ Selecione um equipamento.', 'warning'); return;
+  }
+  if (horariosCheckados.size === 0) {
+    showAlert('alert-agendamento', '⚠️ Selecione ao menos um horário.', 'warning'); return;
+  }
+
+  const datas = getDatasAtivas();
+  const isMulti = datas.length > 1;
+
+  let criados = 0;
+  let conflitos = 0;
+
+  horariosCheckados.forEach(chave => {
+    const [chaveDat, horario] = chave.split('|');
+    const datasParaUsar = chaveDat === '*' ? datas : [chaveDat];
+
+    datasParaUsar.forEach(data => {
+      // Check conflict
+      if (tipoRecursoAtual === 'sala') {
+        const confSala = agendamentos.some(a => a.data === data && a.horario === horario && a.sala === sala && a.status !== 'cancelado');
+        const confProf = agendamentos.some(a => a.data === data && a.horario === horario && a.professor === prof && a.status !== 'cancelado');
+        if (confSala || confProf) { conflitos++; return; }
+      } else {
+        const confProf = agendamentos.some(a => a.data === data && a.horario === horario && a.professor === prof && a.status !== 'cancelado');
+        if (confProf) { conflitos++; return; }
+        const eqObj = EQUIPAMENTOS.find(e => e.nome === equip);
+        const res = agendamentos.filter(a => a.data === data && a.horario === horario && a.equipamento === equip && a.status !== 'cancelado')
+          .reduce((s, a) => s + (a.quantidade || 0), 0);
+        if ((eqObj.total - res) < qtd) { conflitos++; return; }
+      }
+
+      const criadoPorAdmin = currentPerfil === 'admin';
+      const novoAg = {
+        id: gerarId(), professor: prof, turma, data, horario, acao, objetivo,
+        sala, equipamento: equip, quantidade: qtd, status: 'agendado',
+        criado: new Date().toISOString(),
+        criadoPor: currentUser,
+        criadoPorPerfil: currentPerfil,
+        criadoPorAdmin
+      };
+      // Remove nulls para Firestore
+      Object.keys(novoAg).forEach(k => novoAg[k] === null && delete novoAg[k]);
+      agendamentos.push(novoAg);
+      fbSet(COL_AG, novoAg.id, novoAg);
+      criados++;
+    });
+  });
+
+  salvar();
+
+  if (criados > 0 && conflitos === 0) {
+    showAlert('alert-agendamento', `✅ ${criados} agendamento(s) criado(s) com sucesso!`, 'success');
+  } else if (criados > 0 && conflitos > 0) {
+    showAlert('alert-agendamento', `✅ ${criados} agendamento(s) criado(s). ⚠️ ${conflitos} não foram criados por conflito de horário.`, 'warning');
+  } else {
+    showAlert('alert-agendamento', `❌ Nenhum agendamento criado. Todos os horários têm conflito.`, 'error');
+    return;
+  }
+
+  // Reset
+  horariosCheckados.clear();
+  if (currentPerfil !== 'professor') {
+    document.getElementById('ag-prof').value = '';
+  }
+  ['ag-turma','ag-sala','ag-equip','ag-acao'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+  document.getElementById('ag-data').value = hoje();
+  document.getElementById('ag-objetivo').value = '';
+  document.getElementById('ag-qtd').value = '1';
+  document.getElementById('slots-summary').style.display = 'none';
+  document.getElementById('btn-confirmar').textContent = '✓ Confirmar Agendamento';
+  renderSlotPicker();
+  renderResumoSelecionados();
+  renderDashboard();
+}
+
+function showAlert(id, msg, tipo) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = `<div class="alert alert-${tipo}"><span class="alert-icon">${tipo==='success'?'✅':tipo==='error'?'❌':'⚠️'}</span><div>${msg}</div></div>`;
+  setTimeout(() => { el.innerHTML = ''; }, 6000);
+}
+
+// ============================================
+// ADMIN — EDITAR AGENDAMENTO
+// ============================================
+
+function abrirEditarAgendamento(id) {
+  if (currentPerfil !== 'admin') return;
+  const ag = agendamentos.find(a => a.id === id);
+  if (!ag) return;
+
+  document.getElementById('edit-ag-id').value = id;
+
+  // Preencher professor
+  const profSel = document.getElementById('edit-ag-prof');
+  profSel.innerHTML = '';
+  PROFESSORES.forEach(p => {
+    profSel.innerHTML += `<option value="${p}" ${p === ag.professor ? 'selected' : ''}>${p}</option>`;
+  });
+
+  // Turma
+  const turmaSel = document.getElementById('edit-ag-turma');
+  turmaSel.innerHTML = '';
+  TURMAS.forEach(t => {
+    turmaSel.innerHTML += `<option value="${t}" ${t === ag.turma ? 'selected' : ''}>${t}</option>`;
+  });
+
+  // Data e horário
+  document.getElementById('edit-ag-data').value = ag.data;
+  const horSel = document.getElementById('edit-ag-horario');
+  horSel.innerHTML = '';
+  HORARIOS.forEach(h => {
+    horSel.innerHTML += `<option value="${h}" ${h === ag.horario ? 'selected' : ''}>${h}</option>`;
+  });
+
+  // Recurso (readonly)
+  document.getElementById('edit-ag-recurso').value = ag.sala || (ag.equipamento + (ag.quantidade ? ` (${ag.quantidade} unid.)` : ''));
+
+  // Ação
+  const acaoSel = document.getElementById('edit-ag-acao');
+  acaoSel.innerHTML = '';
+  ACOES.forEach(a => {
+    acaoSel.innerHTML += `<option value="${a}" ${a === ag.acao ? 'selected' : ''}>${a}</option>`;
+  });
+
+  document.getElementById('edit-ag-objetivo').value = ag.objetivo || '';
+  document.getElementById('edit-ag-alert').innerHTML = '';
+
+  document.getElementById('modal-editar-ag').classList.add('open');
+}
+
+function salvarEdicaoAgendamento() {
+  if (currentPerfil !== 'admin') return;
+  const id = document.getElementById('edit-ag-id').value;
+  const idx = agendamentos.findIndex(a => a.id === id);
+  if (idx < 0) return;
+
+  const novoProfessor = document.getElementById('edit-ag-prof').value;
+  const novoHorario = document.getElementById('edit-ag-horario').value;
+  const novaData = document.getElementById('edit-ag-data').value;
+  const novaTurma = document.getElementById('edit-ag-turma').value;
+  const novaAcao = document.getElementById('edit-ag-acao').value;
+  const novoObjetivo = document.getElementById('edit-ag-objetivo').value;
+
+  if (!novaData || !novaTurma || !novaAcao) {
+    showAlert('edit-ag-alert', '⚠️ Preencha todos os campos obrigatórios.', 'warning'); return;
+  }
+
+  // Verificar conflito na nova data/horário (exceto o próprio agendamento)
+  const ag = agendamentos[idx];
+  const sala = ag.sala;
+  const equip = ag.equipamento;
+  if (sala) {
+    const conf = agendamentos.some((a, i) => i !== idx && a.data === novaData && a.horario === novoHorario && a.sala === sala && a.status !== 'cancelado');
+    if (conf) { showAlert('edit-ag-alert', '❌ Conflito: a sala já está ocupada neste horário.', 'error'); return; }
+  }
+
+  // Aplicar edição com auditoria
+  agendamentos[idx] = {
+    ...agendamentos[idx],
+    professor: novoProfessor,
+    turma: novaTurma,
+    data: novaData,
+    horario: novoHorario,
+    acao: novaAcao,
+    objetivo: novoObjetivo,
+    editadoPor: currentUser,
+    editadoPorPerfil: currentPerfil,
+    editadoEm: new Date().toISOString(),
+    editadoPorAdmin: true
+  };
+
+  salvarLocal();
+  fbSet(COL_AG, agendamentos[idx].id, agendamentos[idx]);
+
+  salvar();
+  fecharModal('modal-editar-ag');
+  renderDashboard();
+  // Se estiver no calendário, atualizar
+  renderCalendario();
+  if (diaSelecionado) selecionarDia(diaSelecionado);
+  showAlert('alert-agendamento', '✅ Agendamento editado com sucesso pelo administrador.', 'success');
+}
+
+// Função auxiliar para gerar badge de auditoria
+function auditBadge(ag) {
+  if (!ag) return '';
+  let badges = '';
+  if (ag.criadoPorAdmin) {
+    badges += `<span class="audit-badge" title="Criado por ${ag.criadoPor} em ${fmtDataHora(ag.criado)}">👑 Criado por ${ag.criadoPor.split(' ')[0]}</span>`;
+  }
+  if (ag.editadoPorAdmin) {
+    badges += `<span class="audit-badge edited" title="Editado por ${ag.editadoPor} em ${fmtDataHora(ag.editadoEm)}">✏️ Editado por ${ag.editadoPor.split(' ')[0]}</span>`;
+  }
+  return badges;
+}
+
+// ============================================
+// SALAS
+// ============================================
+
+function atualizarStatusSalas() {
+  const hj = hoje();
+  const statusMap = {
+    'Sala de Leitura': 'status-leitura',
+    'Sala Acessa': 'status-acessa',
+    'Sala Prontos Para o Mundo': 'status-ppm',
+    'Sala Maker': 'status-maker',
+    'Sala de Vídeo': 'status-video'
+  };
+  const badgeMap = {
+    'Sala de Leitura': 'badge-purple',
+    'Sala Acessa': 'badge-blue',
+    'Sala Prontos Para o Mundo': 'badge-pink',
+    'Sala Maker': 'badge-orange',
+    'Sala de Vídeo': 'badge-teal'
+  };
+
+  SALAS.forEach(s => {
+    const elId = statusMap[s.nome];
+    if (!elId) return;
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const ag = agendamentos.filter(a => a.data === hj && a.sala === s.nome && a.status !== 'cancelado');
+    if (ag.length > 0) {
+      el.className = 'badge badge-red';
+      el.textContent = `Ocupada hoje (${ag.length})`;
+    } else {
+      el.className = `badge ${badgeMap[s.nome] || 'badge-green'}`;
+      el.textContent = 'Disponível';
+    }
+  });
+}
+
+function abrirSala(nomeSala) {
+  document.getElementById('ag-sala').value = nomeSala;
+  selecionarTipoRecurso('sala', document.querySelector('.tipo-btn[data-tipo="sala"]'));
+  navegarPara('agendamento');
+  verificarDisponibilidadeForm();
+}
+
+// ============================================
+// EQUIPAMENTOS PAGE
+// ============================================
+
+function renderEquipamentos() {
+  const hj = hoje();
+  const ag = agendamentos.filter(a => a.status !== 'cancelado');
+
+  let html = '';
+  EQUIPAMENTOS.forEach(eq => {
+    const emUsoHoje = ag.filter(a => a.data === hj && a.equipamento === eq.nome && a.status === 'em-uso')
+      .reduce((s, a) => s + (a.quantidade || 0), 0);
+    const reservadoHoje = ag.filter(a => a.data === hj && a.equipamento === eq.nome && a.status === 'agendado')
+      .reduce((s, a) => s + (a.quantidade || 0), 0);
+    const livre = eq.total - emUsoHoje - reservadoHoje;
+    const pctUso = Math.round((emUsoHoje / eq.total) * 100);
+    const pctRes = Math.round((reservadoHoje / eq.total) * 100);
+
+    html += `
+      <div class="equip-row">
+        <div class="equip-icon" style="font-size:18px;">${eq.icon}</div>
+        <div class="equip-info">
+          <div class="equip-name">${eq.nome}</div>
+          <div class="equip-count">${emUsoHoje} em uso · ${reservadoHoje} reservados · ${livre} livres</div>
+          <div style="height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;margin-top:5px;display:flex;">
+            <div style="width:${pctUso}%;background:var(--red);"></div>
+            <div style="width:${pctRes}%;background:var(--amber);"></div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--ink-3);text-align:right;">
+          <div><strong>${eq.total}</strong> total</div>
+          <div style="color:${livre>0?'var(--green)':'var(--red)'}"><strong>${livre}</strong> livres</div>
+        </div>
+      </div>`;
+  });
+  document.getElementById('equip-lista').innerHTML = html;
+
+  // Histórico uso
+  let histHtml = '';
+  const agFiltradas = agendamentos.filter(a => a.status !== 'cancelado');
+  EQUIPAMENTOS.forEach(eq => {
+    const usos = agFiltradas.filter(a => a.equipamento === eq.nome).length;
+    const pct = Math.round((usos / Math.max(agFiltradas.length, 1)) * 100);
+    histHtml += `
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-size:12.5px;font-weight:600;">${eq.nome}</span>
+          <span style="font-size:12px;color:var(--ink-3);">${usos} usos</span>
+        </div>
+        <div class="progress"><div class="progress-fill" style="width:${pct}%;background:var(--blue);"></div></div>
+      </div>`;
+  });
+  document.getElementById('equip-historico').innerHTML = histHtml || '<p style="color:var(--ink-3)">Sem dados.</p>';
+}
+
+// ============================================
+// CONTROLE
+// ============================================
+
+function popularSelectControle() {
+  const sel = document.getElementById('ctrl-agenda');
+  sel.innerHTML = '<option value="">Selecione um agendamento</option>';
+  agendamentos.filter(a => a.status === 'agendado')
+    .sort((a, b) => a.data.localeCompare(b.data))
+    .forEach(a => {
+      sel.innerHTML += `<option value="${a.id}">${a.professor} · ${fmtData(a.data)} · ${a.horario.split(' (')[0]} · ${a.sala || a.equipamento}</option>`;
+    });
+}
+
+function carregarDetalheControle() {
+  const id = document.getElementById('ctrl-agenda').value;
+  const det = document.getElementById('ctrl-detalhes');
+  if (!id) { det.style.display = 'none'; return; }
+
+  const a = agendamentos.find(x => x.id === id);
+  if (!a) return;
+
+  document.getElementById('ctrl-info').innerHTML =
+    `<strong>${a.professor}</strong> | ${a.turma} | ${fmtData(a.data)} | ${a.horario.split('(')[0].trim()} | ${a.sala || a.equipamento}${a.quantidade ? ' ('+a.quantidade+' unid.)' : ''}`;
+
+  det.style.display = '';
+  document.getElementById('ctrl-status').value = '';
+  document.getElementById('ctrl-obs').value = '';
+  document.getElementById('ctrl-resultado').value = '';
+}
+
+function registrarRetirada() {
+  const id = document.getElementById('ctrl-agenda').value;
+  const status = document.getElementById('ctrl-status').value;
+  if (!id || !status) { showAlert('controle-alert','⚠️ Selecione o status da retirada.','warning'); return; }
+
+  const a = agendamentos.find(x => x.id === id);
+  a.status = status === 'ok' ? 'em-uso' : 'problema';
+
+  const ctrl = {
+    id: gerarId(), agendamentoId: id, professor: a.professor, turma: a.turma,
+    acao: a.acao, equipamento: a.equipamento || null, sala: a.sala || null,
+    quantidade: a.quantidade || null,
+    tipo: 'retirada', status, observacao: document.getElementById('ctrl-obs').value,
+    data: new Date().toISOString()
+  };
+  controles.push(ctrl);
+
+  // Firestore
+  fbUpdate(COL_AG, id, { status: a.status });
+  fbSet(COL_CTRL, ctrl.id, ctrl);
+  salvarLocal();
+  showAlert('controle-alert','✅ Retirada registrada!','success');
+  popularSelectControle();
+  renderHistoricoControle();
+  document.getElementById('ctrl-detalhes').style.display = 'none';
+  document.getElementById('ctrl-agenda').value = '';
+}
+
+function registrarDevolucao() {
+  const id = document.getElementById('ctrl-agenda').value;
+  if (!id) { showAlert('controle-alert','⚠️ Selecione um agendamento.','warning'); return; }
+
+  const a = agendamentos.find(x => x.id === id);
+  if (!a) return;
+  a.status = 'concluido';
+
+  const ctrl = {
+    id: gerarId(), agendamentoId: id, professor: a.professor, turma: a.turma,
+    acao: a.acao, equipamento: a.equipamento || null, sala: a.sala || null,
+    quantidade: a.quantidade || null,
+    tipo: 'devolucao', resultado: document.getElementById('ctrl-resultado').value,
+    data: new Date().toISOString()
+  };
+  controles.push(ctrl);
+
+  // Firestore
+  fbUpdate(COL_AG, id, { status: 'concluido' });
+  fbSet(COL_CTRL, ctrl.id, ctrl);
+  salvarLocal();
+  showAlert('controle-alert','✅ Devolução registrada!','success');
+  popularSelectControle();
+  renderHistoricoControle();
+  document.getElementById('ctrl-detalhes').style.display = 'none';
+  document.getElementById('ctrl-agenda').value = '';
+}
+
+function renderHistoricoControle() {
+  const limite = new Date(); limite.setDate(limite.getDate() - 30);
+  const recentes = controles.filter(c => new Date(c.data) >= limite).reverse();
+
+  if (recentes.length === 0) {
+    document.getElementById('controle-historico').innerHTML =
+      '<div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-title">Sem movimentações</div></div>';
+    return;
+  }
+
+  document.getElementById('controle-historico').innerHTML = `
+    <table>
+      <thead><tr><th>Data</th><th>Professor</th><th>Recurso</th><th>Tipo</th><th>Status/Resultado</th></tr></thead>
+      <tbody>
+        ${recentes.map(c => `
+          <tr>
+            <td style="font-family:var(--mono);font-size:12px;">${fmtDataHora(c.data)}</td>
+            <td>${c.professor}</td>
+            <td>${c.sala || c.equipamento || '—'}</td>
+            <td><span class="badge ${c.tipo==='retirada'?'badge-blue':'badge-green'}">${c.tipo==='retirada'?'Retirada':'Devolução'}</span></td>
+            <td style="font-size:12px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${c.status || c.resultado || '—'}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+// ============================================
+// CANCELAMENTO
+// ============================================
+
+function abrirCancelar(id) {
+  const a = agendamentos.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById('cancel-id').value = id;
+  document.getElementById('cancel-info').innerHTML =
+    `<strong>${a.professor}</strong> · ${fmtData(a.data)} · ${a.horario.split('(')[0]} · ${a.sala || a.equipamento}`;
+  document.getElementById('modal-cancel').classList.add('open');
+}
+
+function confirmarCancelamento() {
+  const id = document.getElementById('cancel-id').value;
+  const a = agendamentos.find(x => x.id === id);
+  if (a) {
+    a.status = 'cancelado';
+    fbUpdate(COL_AG, id, { status: 'cancelado' });
+  }
+  salvarLocal();
+  fecharModal('modal-cancel');
+  renderCalendario();
+  renderDashboard();
+}
+
+// ============================================
+// INDICADORES
+// ============================================
+
+function renderizarIndicadores() {
+  const filtroProf = document.getElementById('ind-filtro-prof').value;
+  let ag = agendamentos.filter(a => a.status !== 'cancelado');
+  if (filtroProf !== 'todos') ag = ag.filter(a => a.professor === filtroProf);
+
+  // KPIs
+  const totalUsos = ag.length;
+  const profsUnicos = new Set(ag.map(a => a.professor)).size;
+  const turmasAtend = new Set(ag.map(a => a.turma)).size;
+  const comObjetivo = ag.filter(a => a.objetivo && a.objetivo.trim()).length;
+  const taxaObj = totalUsos > 0 ? Math.round((comObjetivo/totalUsos)*100) : 0;
+
+  document.getElementById('ind-kpis').innerHTML = `
+    <div class="kpi-card blue"><div class="kpi-icon">📊</div><div class="kpi-value">${totalUsos}</div><div class="kpi-label">Total de Usos</div></div>
+    <div class="kpi-card purple"><div class="kpi-icon">👨‍🏫</div><div class="kpi-value">${profsUnicos}</div><div class="kpi-label">Professores</div></div>
+    <div class="kpi-card teal"><div class="kpi-icon">🏫</div><div class="kpi-value">${turmasAtend}</div><div class="kpi-label">Turmas</div></div>
+    <div class="kpi-card ${taxaObj>=60?'green':taxaObj>=30?'amber':'red'}"><div class="kpi-icon">🎯</div><div class="kpi-value">${taxaObj}%</div><div class="kpi-label">Com Objetivo Pedagógico</div></div>
+  `;
+
+  // Ranking professores
+  const usosProf = {};
+  ag.forEach(a => {
+    if (!usosProf[a.professor]) usosProf[a.professor] = { usos: 0, comObj: 0, acoes: new Set(), turmas: new Set() };
+    usosProf[a.professor].usos++;
+    if (a.objetivo) usosProf[a.professor].comObj++;
+    usosProf[a.professor].acoes.add(a.acao);
+    usosProf[a.professor].turmas.add(a.turma);
+  });
+
+  const ranking = Object.entries(usosProf).sort((a,b) => b[1].usos - a[1].usos);
+  const maxU = ranking[0]?.[1].usos || 1;
+
+  let rankHtml = '';
+  ranking.forEach(([prof, d], i) => {
+    const pct = Math.round((d.usos / maxU) * 100);
+    const cor = i === 0 ? '#fbbf24' : i === 1 ? '#9ca3af' : i === 2 ? '#b45309' : 'var(--blue)';
+    rankHtml += `
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <div style="font-size:13px;font-weight:700;color:${cor};min-width:24px;text-align:center;">${i+1}</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;margin-bottom:4px;">${prof}</div>
+          <div class="progress"><div class="progress-fill" style="width:${pct}%;background:${cor};"></div></div>
+        </div>
+        <div style="font-size:12px;font-weight:700;min-width:50px;text-align:right;">${d.usos} usos</div>
+      </div>`;
+  });
+  document.getElementById('ind-ranking').innerHTML = rankHtml || '<div class="empty-state"><div class="empty-state-icon">📊</div><div class="empty-state-title">Sem dados</div></div>';
+
+  // Ações pedagógicas
+  const usosAcao = {};
+  ag.forEach(a => usosAcao[a.acao] = (usosAcao[a.acao] || 0) + 1);
+  const acaoOrd = Object.entries(usosAcao).sort((a,b) => b[1]-a[1]);
+  const maxA = acaoOrd[0]?.[1] || 1;
+
+  let acoesHtml = '';
+  acaoOrd.forEach(([acao, usos]) => {
+    const pct = Math.round((usos/maxA)*100);
+    acoesHtml += `
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span style="font-size:12.5px;">${acao}</span><span style="font-size:12px;color:var(--ink-3);">${usos}</span></div>
+        <div class="progress"><div class="progress-fill" style="width:${pct}%;background:var(--blue);"></div></div>
+      </div>`;
+  });
+  document.getElementById('ind-acoes').innerHTML = acoesHtml || '<div class="empty-state"><div class="empty-state-icon">📚</div><div class="empty-state-title">Sem dados</div></div>';
+
+  // Heatmap
+  let hmHtml = '';
+  const maxH = Math.max(...HORARIOS.map(h => ag.filter(a => a.horario === h).length), 1);
+  HORARIOS.forEach(h => {
+    const usos = ag.filter(a => a.horario === h).length;
+    if (usos === 0) return;
+    const pct = Math.round((usos/maxH)*100);
+    const opac = 0.2 + (pct/100)*0.8;
+    hmHtml += `
+      <div class="heatmap-row">
+        <div class="heatmap-label">${h.split('(')[1]?.replace(')','') || h.substring(0,15)}</div>
+        <div class="heatmap-bar" style="background:rgba(37,99,235,${opac});min-width:${Math.max(pct,8)}%;">${usos}</div>
+      </div>`;
+  });
+  document.getElementById('ind-heatmap').innerHTML = hmHtml || '<div class="empty-state"><div class="empty-state-icon">⏱</div><div class="empty-state-title">Sem dados</div></div>';
+
+  // Equipamentos taxa
+  let eqHtml = '';
+  EQUIPAMENTOS.forEach(eq => {
+    const usos = ag.filter(a => a.equipamento === eq.nome).length;
+    const taxaEquip = totalUsos > 0 ? Math.round((usos/totalUsos)*100) : 0;
+    const cor = taxaEquip > 20 ? 'var(--blue)' : 'var(--surface-2)';
+    eqHtml += `
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+          <span style="font-size:12.5px;">${eq.icon} ${eq.nome}</span>
+          <span style="font-size:12px;color:var(--ink-3);">${usos} usos</span>
+        </div>
+        <div class="progress"><div class="progress-fill" style="width:${taxaEquip}%;background:${cor};"></div></div>
+      </div>`;
+  });
+  document.getElementById('ind-equip-taxa').innerHTML = eqHtml;
+
+  // Tabela professores
+  let tabHtml = `
+    <table>
+      <thead><tr><th>Professor</th><th>Usos</th><th>Com Objetivo</th><th>Diversidade</th><th>Turmas</th></tr></thead>
+      <tbody>`;
+  ranking.forEach(([prof, d]) => {
+    const taxa = d.usos > 0 ? Math.round((d.comObj/d.usos)*100) : 0;
+    const cor = taxa >= 60 ? 'badge-green' : taxa >= 30 ? 'badge-amber' : 'badge-red';
+    tabHtml += `
+      <tr>
+        <td><strong>${prof}</strong></td>
+        <td>${d.usos}</td>
+        <td><span class="badge ${cor}">${taxa}%</span></td>
+        <td>${d.acoes.size} ações</td>
+        <td>${d.turmas.size} turmas</td>
+      </tr>`;
+  });
+  tabHtml += '</tbody></table>';
+  document.getElementById('ind-tabela-prof').innerHTML = ranking.length ? tabHtml :
+    '<div class="empty-state"><div class="empty-state-icon">👨‍🏫</div><div class="empty-state-title">Sem dados</div></div>';
+}
+
+// ============================================
+// INTERVENÇÕES (AUTOMÁTICO)
+// ============================================
+
+function gerarIntervencoesAuto() {
+  const sugestoes = [];
+  const ag = agendamentos.filter(a => a.status !== 'cancelado');
+
+  PROFESSORES.forEach(prof => {
+    const usos = ag.filter(a => a.professor === prof).length;
+    const acoes = new Set(ag.filter(a => a.professor === prof).map(a => a.acao)).size;
+    const comObj = ag.filter(a => a.professor === prof && a.objetivo).length;
+    const taxaObj = usos > 0 ? (comObj/usos)*100 : 0;
+
+    if (usos < 2) {
+      sugestoes.push({
+        id: gerarId(), professor: prof, tipo: 'baixo-uso',
+        titulo: `${prof} — Baixíssimo uso de equipamentos`,
+        logica: `Professor tem apenas ${usos} agendamento(s). Possível: falta de acesso, desconhecimento ou decisão deliberada.`,
+        acao: `Conversa sobre barreiras técnicas ou motivacionais. Oferecer formação se houver interesse.`,
+        urgencia: true, nivel: 'urgente'
+      });
+    }
+
+    if (usos >= 3 && taxaObj < 30) {
+      sugestoes.push({
+        id: gerarId(), professor: prof, tipo: 'uso-sem-proposito',
+        titulo: `${prof} — Usa mas sem objetivo declarado`,
+        logica: `${usos} usos, porém apenas ${comObj} com objetivo pedagógico registrado (${Math.round(taxaObj)}%). Risco de "teatro tecnológico".`,
+        acao: `Conversa sobre INTENÇÃO pedagógica. O que deveria ser aprendido? Reforçar registro de objetivo.`,
+        urgencia: false, nivel: 'normal'
+      });
+    }
+
+    if (usos >= 3 && acoes === 1) {
+      sugestoes.push({
+        id: gerarId(), professor: prof, tipo: 'baixa-diversidade',
+        titulo: `${prof} — Sempre a mesma ação pedagógica`,
+        logica: `${usos} usos, mas apenas 1 tipo de ação. Pode estar perdendo outras possibilidades.`,
+        acao: `Mostrar outras ações disponíveis. Sugerir combinações. Ampliar repertório pedagógico.`,
+        urgencia: false, nivel: 'normal'
+      });
+    }
+  });
+
+  // Ações subutilizadas
+  const usosAcao = {};
+  ag.forEach(a => usosAcao[a.acao] = (usosAcao[a.acao] || 0) + 1);
+  ACOES.forEach(acao => {
+    if (!usosAcao[acao]) {
+      sugestoes.push({
+        id: gerarId(), professor: 'GESTÃO', tipo: 'acao-subutilizada',
+        titulo: `Ação "${acao}" não está sendo utilizada`,
+        logica: `Nenhum agendamento com esta ação. Pode indicar desconhecimento ou falta de formação.`,
+        acao: `Revisar catálogo. Se relevante, ofertar formação. Se não, simplificar a lista.`,
+        urgencia: false, nivel: 'info'
+      });
+    }
+  });
+
+  return sugestoes;
+}
+
+function renderizarIntervencoes() {
+  const filtro = document.getElementById('interv-filtro').value;
+  let lista = gerarIntervencoesAuto();
+  if (filtro) lista = lista.filter(i => i.nivel === filtro);
+
+  const el = document.getElementById('interv-lista');
+  if (lista.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✅</div><div class="empty-state-title">Nenhuma intervenção identificada</div><div class="empty-state-sub">Continue acompanhando!</div></div>';
+    return;
+  }
+
+  el.innerHTML = lista.map(i => {
+    const cor = i.nivel === 'urgente' ? 'urgent' : i.nivel === 'info' ? 'info' : 'normal';
+    return `
+      <div class="intervention-card ${cor}">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px;">
+          <div class="intervention-title">${i.urgencia ? '🔴' : i.nivel==='info'?'🔵':'🟡'} ${i.titulo}</div>
+          <span class="badge ${i.professor==='GESTÃO'?'badge-gray':'badge-purple'}" style="flex-shrink:0;font-size:10.5px;">${i.professor}</span>
+        </div>
+        <div class="intervention-logic">${i.logica}</div>
+        <div class="intervention-action"><strong>→</strong> ${i.acao}</div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-sm btn-primary" onclick="abrirModalInterv('${i.professor}')">Registrar Intervenção</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  // Atualizar badge
+  const urgentes = gerarIntervencoesAuto().filter(i => i.urgencia).length;
+  const badge = document.getElementById('badge-intervencao');
+  if (urgentes > 0) { badge.style.display=''; badge.textContent=urgentes; }
+  else badge.style.display='none';
+}
+
+function abrirModalInterv(prof) {
+  document.getElementById('mi-prof').value = prof;
+  const sel = document.getElementById('mi-prof-sel');
+  sel.innerHTML = '<option value="">Selecione</option>';
+  PROFESSORES.forEach(p => sel.innerHTML += `<option value="${p}" ${p===prof?'selected':''}>${p}</option>`);
+  sel.innerHTML += '<option value="GESTÃO">GESTÃO</option>';
+  document.getElementById('mi-tipo').value = '';
+  document.getElementById('mi-descricao').value = '';
+  document.getElementById('mi-data').value = '';
+  document.getElementById('modal-interv').classList.add('open');
+}
+
+function salvarIntervencao() {
+  const prof = document.getElementById('mi-prof-sel').value;
+  const tipo = document.getElementById('mi-tipo').value;
+  const desc = document.getElementById('mi-descricao').value;
+  const data = document.getElementById('mi-data').value;
+
+  if (!prof || !tipo || !desc || !data) {
+    alert('Preencha todos os campos.'); return;
+  }
+
+  const interv = {
+    id: gerarId(), professor: prof, tipo, descricao: desc,
+    dataAcomp: data, criado: new Date().toISOString(), status: 'em-acompanhamento',
+    registradoPor: currentUser, registradoPorPerfil: currentPerfil
+  };
+  intervencoes.push(interv);
+
+  fbSet(COL_INTERV, interv.id, interv);
+  salvarLocal();
+  fecharModal('modal-interv');
+  renderizarIntervencoes();
+}
+
+function renderHistoricoIntervencoes() {
+  const el = document.getElementById('interv-hist-lista');
+  if (intervencoes.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-title">Nenhuma intervenção registrada</div></div>';
+    return;
+  }
+
+  const sorted = [...intervencoes].sort((a,b) => new Date(b.criado)-new Date(a.criado));
+  el.innerHTML = `
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Data</th><th>Professor</th><th>Tipo</th><th>Acompanhamento</th><th>Registrado por</th><th>Status</th></tr></thead>
+        <tbody>
+          ${sorted.map(i => `
+            <tr>
+              <td style="font-family:var(--mono);font-size:12px;">${fmtData(i.criado.split('T')[0])}</td>
+              <td><strong>${i.professor}</strong></td>
+              <td><span class="badge badge-blue">${i.tipo}</span></td>
+              <td style="font-family:var(--mono);font-size:12px;">${fmtData(i.dataAcomp)}</td>
+              <td>${i.registradoPor ? `<span class="audit-badge">👑 ${i.registradoPor.split(' ')[0]}</span>` : '—'}</td>
+              <td><span class="badge badge-amber">${i.status}</span></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+// ============================================
+// MODAL HELPERS
+// ============================================
+
+function fecharModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ============================================
+// POPULAR DROPDOWNS
+// ============================================
+
+function popularDropdowns() {
+  const profSel = document.getElementById('ag-prof');
+  const turmaSel = document.getElementById('ag-turma');
+  const acaoSel = document.getElementById('ag-acao');
+  const equipSel = document.getElementById('ag-equip');
+  const indFiltro = document.getElementById('ind-filtro-prof');
+
+  // Professores (para admin selecionar em agendamento e indicadores)
+  PROFESSORES.forEach(p => {
+    profSel.innerHTML += `<option value="${p}">${p}</option>`;
+    if (indFiltro) indFiltro.innerHTML += `<option value="${p}">${p}</option>`;
+  });
+
+  TURMAS.forEach(t => turmaSel.innerHTML += `<option value="${t}">${t}</option>`);
+  ACOES.forEach(a => acaoSel.innerHTML += `<option value="${a}">${a}</option>`);
+  EQUIPAMENTOS.forEach(e => equipSel.innerHTML += `<option value="${e.nome}">${e.icon} ${e.nome} (${e.total} unid.)</option>`);
+}
+
+// ============================================
+// INIT
+// ============================================
+
+function init() {
+  carregarLocal(); // carrega cache offline imediatamente
+  atualizarData();
+  popularDropdowns();
+  renderDashboard();
+
+  // Set default date
+  document.getElementById('ag-data').value = hoje();
+  document.getElementById('ag-data-inicio').value = hoje();
+  const fim = new Date(); fim.setMonth(fim.getMonth() + 1);
+  document.getElementById('ag-data-fim').value = fim.toISOString().split('T')[0];
+
+  // Intervalos
+  setInterval(atualizarData, 60000);
+  setInterval(() => { renderizarIntervencoes(); renderDashboard(); }, 300000);
+
+  // Esconder itens admin-only por padrão
+  ['nav-indicadores','nav-intervencao'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+
+  // Inicializar Firebase (após SDK carregar)
+  inicializarFirebase();
+}
+
+init();
+</script>
+</body>
+</html>
